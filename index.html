@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
+<html lang="en" class=" idc0_343 tzdgizk"><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Collage Table</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
+<link rel="stylesheet" href="aCollage%20Table_files/css2_eUES.css">
 <style>
   /* Neutral greys (equal R, G, B) so the surround never tints how photos look.
      The red is a contact-sheet grease pencil: it marks what you have picked. */
@@ -114,6 +114,9 @@
   #sel .grip { left: 10px; top: 10px; cursor: move; border-color: #fff; }
   #sel .turn { left: calc(50% - 13px); top: 10px; border-color: #fff; font-size: 17px; line-height: 1; }
   #sel .del { right: 10px; top: 10px; background: var(--mark); border: 1.5px solid #fff; color: #fff; font-size: 19px; line-height: 1; }
+  #sel .spin { width: 24px; height: 24px; min-height: 0; padding: 0; border-radius: 50%; display: grid; place-items: center; background: #fff; color: #171717; border: 2px solid var(--mark); box-shadow: 0 1px 5px rgba(0,0,0,.4); cursor: grab; }
+  #sel .spin:active { cursor: grabbing; }
+  body.mobile #sel .spin { width: 30px; height: 30px; }
   #sel.tiny .grip { left: calc(50% - 45px); top: -36px; }
   #sel.tiny .turn { top: -36px; }
   #sel.tiny .del { right: calc(50% - 45px); top: -36px; }
@@ -318,28 +321,30 @@
     body.mobile #mdock, body.mobile #mdock.collapsed { grid-area: dock; height: auto; min-height: 0; }
     body.mobile.empty main { grid-column: 1 / -1; }
   }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  body.mobile #keyHint { display: none; }
+  .drop strong { margin-bottom: 18px; }
 </style>
 </head>
-<body class="empty">
+<body class="">
 <div class="app">
   <header>
     <h1>Collage Table</h1>
-    <button type="button" class="primary" data-add>Add photos</button>
+    <button type="button" class="primary" data-add="" aria-label="Add photos"><svg class="mi" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg><span class="dt">Add photos</span></button>
     <div class="switch" role="group" aria-label="How photos sit in their frames">
       <button type="button" id="fillBtn" aria-pressed="true" title="Photos fill their frames; edges may be cropped">Fill frames</button>
       <button type="button" id="fitBtn" aria-pressed="false" title="Every photo is shown in full; nothing is cut off">Fit whole photos</button>
     </div>
-    <button type="button" id="undoBtn" title="Undo (Ctrl or ⌘ + Z)" disabled>Undo</button>
-    <button type="button" id="redoBtn" title="Redo (Ctrl or ⌘ + Shift + Z)" disabled>Redo</button>
-    <button type="button" id="shuffleBtn" title="Reorder photos and make new mosaics">Shuffle</button>
+    <button type="button" id="undoBtn" title="Undo (Ctrl or ⌘ + Z)" aria-label="Undo"><svg class="mi" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7 4 12l5 5M4 12h10a6 6 0 0 1 6 6"></path></svg><span class="dt">Undo</span></button>
+    <button type="button" id="redoBtn" title="Redo (Ctrl or ⌘ + Shift + Z)" disabled="disabled" aria-label="Redo"><svg class="mi" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 7l5 5-5 5M20 12H10a6 6 0 0 0-6 6"></path></svg><span class="dt">Redo</span></button><button type="button" id="shuffleBtn" title="Reorder photos and make new mosaics">Shuffle</button>
     <button type="button" id="clearBtn">Clear all</button>
     <div class="exportwrap">
-      <button type="button" class="primary" id="exportBtn" aria-expanded="false" aria-controls="exportPanel" disabled>Export</button>
-      <div id="exportPanel" role="dialog" aria-label="Export" hidden>
+      <button type="button" class="primary" id="exportBtn" aria-expanded="false" aria-controls="exportPanel">Export</button>
+      <div id="exportPanel" role="dialog" aria-label="Export" hidden="">
         <fieldset class="seg">
           <legend>File type</legend>
           <div>
-            <label><input type="radio" name="format" value="jpg" checked><span>JPG</span></label>
+            <label><input type="radio" name="format" value="jpg" checked="checked"><span>JPG</span></label>
             <label><input type="radio" name="format" value="png"><span>PNG</span></label>
             <label><input type="radio" name="format" value="pdf"><span>PDF</span></label>
           </div>
@@ -347,21 +352,21 @@
         <label class="field" id="sizeField"><span>Size (long edge)</span>
           <select id="exportSize">
             <option value="2000">Web, 2000 px</option>
-            <option value="3600" selected>Large, 3600 px</option>
+            <option value="3600" selected="selected">Large, 3600 px</option>
             <option value="6000">Print, 6000 px</option>
             <option value="8000">Poster, 8000 px</option>
           </select>
         </label>
-        <fieldset class="seg" id="dpiField" hidden>
+        <fieldset class="seg" id="dpiField" hidden="">
           <legend>Resolution</legend>
           <div>
-            <label><input type="radio" name="dpi" value="300" checked><span>300 DPI standard</span></label>
+            <label><input type="radio" name="dpi" value="300" checked="checked"><span>300 DPI standard</span></label>
             <label><input type="radio" name="dpi" value="600"><span>600 DPI high</span></label>
           </div>
         </fieldset>
-        <p class="hint" id="exportDims"></p>
-        <div class="pair"><button type="button" id="useLetter" hidden>Use Letter shape</button></div>
-        <button type="button" class="primary wide" id="saveBtn" disabled>Export JPG</button>
+        <p class="hint" id="exportDims">3600 × 3600 px</p>
+        <div class="pair"><button type="button" id="useLetter" hidden="">Use Letter shape</button></div>
+        <button type="button" class="primary wide" id="saveBtn">Export JPG</button>
       </div>
     </div>
   </header>
@@ -369,51 +374,53 @@
   <aside class="layouts" aria-label="Layouts">
     <h2>Layouts</h2>
     <p class="hint" id="layoutCount"></p>
+    <p class="hint" id="keyHint" hidden="">Use the arrow keys ← → ↑ ↓ to move from collage to collage</p>
     <div id="layoutList"></div>
   </aside>
 
   <main>
     <div id="stage">
-      <canvas id="canvas" tabindex="0" aria-label="Collage preview. Press Enter to step through photos, arrow keys to reposition."></canvas>
-      <div id="sel" hidden>
+      <canvas id="canvas" tabindex="0" aria-label="Collage preview. Arrow keys move from collage to collage. Press Enter to step through photos; arrow keys then reposition the photo." style="width: 746px; height: 746px; cursor: default;" width="1178" height="1178"></canvas>
+      <div id="sel" hidden="">
         <span data-h="nw"></span><span data-h="n"></span><span data-h="ne"></span><span data-h="e"></span>
         <span data-h="se"></span><span data-h="s"></span><span data-h="sw"></span><span data-h="w"></span>
+        <button type="button" class="spin" aria-label="Tilt this photo" title="Drag to tilt. Shift snaps to 15°. Double-click to straighten."><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.600-3.700M12 1v3.600H8.400" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <button type="button" class="grip" aria-label="Move frame" title="Drag to move this frame">
-          <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M8 1v14M1 8h14M8 1 6 3M8 1l2 2M8 15l-2-2M8 15l2-2M1 8l2-2M1 8l2 2M15 8l-2-2M15 8l-2 2" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M8 1v14M1 8h14M8 1 6 3M8 1l2 2M8 15l-2-2M8 15l2-2M1 8l2-2M1 8l2 2M15 8l-2-2M15 8l-2 2" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>
         </button>
         <button type="button" class="turn" aria-label="Rotate this photo clockwise" title="Rotate clockwise (R)">↻</button>
         <button type="button" class="del" aria-label="Remove this photo" title="Remove this photo">×</button>
       </div>
       <div class="drop">
         <strong>Drop your photos here</strong>
-        <p>JPG, PNG, HEIC, TIFF, WebP, GIF, camera RAW and Photoshop PSD files. Whole folders work too. Files stay on your device.</p>
-        <button type="button" class="primary" data-add>Choose files</button>
+        <button type="button" class="primary" data-add="">Choose files</button>
       </div>
     </div>
-    <button type="button" id="delMany" hidden></button>
-    <div id="importing" hidden>
+    <button type="button" id="delMany" hidden="">× Delete 0 photos</button>
+    <div id="importing" hidden="">
       <strong role="status">Importing…</strong>
     </div>
-    <div id="notice" class="float" role="alert" hidden><ul></ul><button type="button" id="dismiss">Dismiss</button></div>
-    <div id="status" class="float" role="status" hidden></div>
-    <div id="toast" class="float" role="status" hidden><span id="toastText"></span><button type="button" id="toastBtn" hidden></button></div>
+    <div id="notice" class="float" role="alert" hidden=""><ul></ul><button type="button" id="dismiss">Dismiss</button></div>
+    <div id="status2" class="sr" aria-live="polite"></div>
+    <div id="status" class="float" role="status" hidden=""></div>
+    <div id="toast" class="float" role="status" hidden=""><span id="toastText"></span><button type="button" id="toastBtn" hidden=""></button></div>
   </main>
 
   <div id="mdock">
     <div id="mmain">
       <div id="mtabs" role="tablist"></div>
       <div id="mpanels">
-        <div class="mpanel" data-panel="ratio"></div>
-        <div class="mpanel" data-panel="layout" hidden><div class="mrow"></div></div>
-        <div class="mpanel" data-panel="border" hidden><div class="msliders"></div><div class="mside"></div></div>
-        <div class="mpanel" data-panel="bg" hidden></div>
-        <div class="mpanel" data-panel="photos" hidden></div>
+        <div class="mpanel" data-panel="ratio" hidden=""></div>
+        <div class="mpanel" data-panel="layout"><div class="mrow"></div></div>
+        <div class="mpanel" data-panel="border" hidden=""><div class="msliders"></div><div class="mside"></div></div>
+        <div class="mpanel" data-panel="bg" hidden=""></div>
+        <div class="mpanel" data-panel="photos" hidden=""></div>
       </div>
     </div>
-    <div id="mphoto" hidden>
+    <div id="mphoto" hidden="">
       <p id="mcaption" role="status"></p>
       <div class="mbar">
-        <button type="button" id="mclose" aria-label="Done with this photo"></button>
+        <button type="button" id="mclose" aria-label="Done with this photo"><svg class="mi" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
         <div id="mactions"></div>
       </div>
     </div>
@@ -421,22 +428,12 @@
 
   <div class="trayrow">
     <div id="tray" aria-label="Photos, in order. Drag to reorder."></div>
-    <button type="button" data-add aria-label="Add more photos">Add</button>
+    <button type="button" data-add="" aria-label="Add more photos">Add</button>
   </div>
 
   <aside class="settings" aria-label="Settings">
     <h2>Canvas</h2>
-    <label class="field" id="wordField" hidden><span>Word or number to fill</span><input type="text" id="word" maxlength="14" autocomplete="off" spellcheck="false"></label>
-    <div class="field">
-      <span>Shape</span>
-      <div id="sizes" role="group" aria-label="Canvas shape"></div>
-      <p class="hint" id="sizeName"></p>
-    </div>
-    <div class="custom" id="customSize" hidden>
-      <input type="number" id="customW" min="1" step="any" value="4" aria-label="Custom width">
-      <span>by</span>
-      <input type="number" id="customH" min="1" step="any" value="3" aria-label="Custom height">
-    </div>
+    <label class="field" id="wordField" hidden=""><span>Word or number to fill</span><input type="text" id="word" maxlength="14" autocomplete="off" spellcheck="false" value="2027"></label>
     <label class="field"><span>Space between photos</span><input type="range" id="spacing" min="0" max="6" step="0.1" value="2"></label>
     <label class="field"><span>Outer border</span><input type="range" id="margin" dir="rtl" min="0" max="10" step="0.1" value="4.1"></label>
     <label class="field"><span>Corner rounding</span><input type="range" id="radius" min="0" max="12" step="0.2" value="0"></label>
@@ -453,7 +450,7 @@
     </div>
     <div id="backdropBox">
       <button type="button" class="wide" id="backdropAdd">Add background photo</button>
-      <div id="backdropPanel" hidden>
+      <div id="backdropPanel" hidden="">
         <div class="backdroprow">
           <canvas id="backdropThumb" width="112" height="112" role="img" aria-label="Background photo"></canvas>
           <div class="pair"><button type="button" id="backdropReplace">Replace</button><button type="button" id="backdropRemove">Remove</button></div>
@@ -464,41 +461,57 @@
       </div>
     </div>
     <label class="field"><span>Spare space around whole photos</span>
-      <select id="spare"><option value="bg">Show background</option><option value="blur">Blurred copy of photo</option></select>
+      <select id="spare"><option value="bg" selected="selected">Show background</option><option value="blur">Blurred copy of photo</option></select>
     </label>
-    <div class="pair"><button type="button" id="resetAll" hidden>Reset all frames</button></div>
+    <div class="pair"><button type="button" id="resetAll" hidden="">Reset all frames</button></div>
 
     <div class="block photoblock">
       <h2>Photo</h2>
-      <p class="hint" id="photoHint" hidden>Click a photo to adjust it. Drag the square handles to resize its frame, or drag the photo onto another to swap them. Ctrl or ⌘-click selects several. R rotates clockwise; Delete removes.</p>
-      <div id="multiPanel" hidden>
-        <p><strong id="multiCount"></strong></p>
+      <p class="hint" id="photoHint">Click a photo to adjust it. Drag 
+a corner handle to resize its frame in the photo’s proportions, drag the round arrow circle to tilt it, or drag the photo onto another 
+to swap them. Ctrl or ⌘-click selects several. R rotates clockwise; 
+Delete removes.</p>
+      <div id="multiPanel" hidden="">
+        <p><strong id="multiCount">0 photos selected</strong></p>
         <div class="pair"><button type="button" id="rotateMany" title="Rotate clockwise (R)">Rotate (R)</button><button type="button" id="removeMany">Remove</button><button type="button" id="clearSelection">Deselect</button></div>
         <p class="hint">Ctrl or ⌘-click to add or take away photos. R rotates them; the Delete key removes them.</p>
       </div>
-      <div id="photoPanel" hidden>
+      <div id="photoPanel" hidden="">
         <div id="photoName"></div>
         <p class="hint" id="photoMeta"></p>
-        <p id="photoNote" hidden></p>
+        <p id="photoNote" hidden=""></p>
         <label class="field"><span>Framing</span>
-          <select id="photoFit"><option value="">Same as collage</option><option value="fill">Fill its frame</option><option value="fit">Show whole photo</option></select>
+          <select id="photoFit"><option value="" selected="selected">Same as collage</option><option value="fill">Fill its frame</option><option value="fit">Show whole photo</option></select>
         </label>
         <label class="field"><span>Zoom</span><input type="range" id="zoom" min="1" max="4" step="0.01" value="1"></label>
         <p class="hint" id="zoomHint"></p>
         <div class="pair"><button type="button" id="earlier">Move earlier</button><button type="button" id="later">Move later</button></div>
         <div class="pair"><button type="button" id="rotate" title="Rotate clockwise (R)">Rotate (R)</button><button type="button" id="removeBtn">Remove</button></div>
-        <div class="pair"><button type="button" id="resetFrame">Reset frame size</button></div>
-        <p class="hint">Resizing changes only this frame. Hold Shift to keep its proportions.</p>
+        <div class="pair"><button type="button" id="resetFrame" disabled="disabled">Reset frame</button></div>
+        <p class="hint">Resizing changes only this frame, always in the photo’s proportions.</p>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="field">
+        <span>Shape</span>
+        <div id="sizes" role="group" aria-label="Canvas shape"></div>
+        <p class="hint" id="sizeName">Square 1:1</p>
+      </div>
+      <div class="custom" id="customSize" hidden="">
+        <input type="number" id="customW" min="1" step="any" value="4" aria-label="Custom width">
+        <span>by</span>
+        <input type="number" id="customH" min="1" step="any" value="3" aria-label="Custom height">
       </div>
     </div>
   </aside>
 </div>
 
-<input type="file" id="picker" multiple hidden accept="image/*,.psd,.psb,.heic,.heif,.hif,.tif,.tiff,.cr2,.cr3,.nef,.nrw,.arw,.srf,.sr2,.dng,.orf,.rw2,.raf,.pef,.srw,.3fr,.iiq,.rwl">
+<input type="file" id="picker" multiple="" hidden="" accept="image/*,.psd,.psb,.heic,.heif,.hif,.tif,.tiff,.cr2,.cr3,.nef,.nrw,.arw,.srf,.sr2,.dng,.orf,.rw2,.raf,.pef,.srw,.3fr,.iiq,.rwl">
 
-<input type="file" id="backdropPicker" hidden accept="image/*,.psd,.psb,.heic,.heif,.hif,.tif,.tiff,.cr2,.cr3,.nef,.nrw,.arw,.srf,.sr2,.dng,.orf,.rw2,.raf,.pef,.srw,.3fr,.iiq,.rwl">
+<input type="file" id="backdropPicker" hidden="" accept="image/*,.psd,.psb,.heic,.heif,.hif,.tif,.tiff,.cr2,.cr3,.nef,.nrw,.arw,.srf,.sr2,.dng,.orf,.rw2,.raf,.pef,.srw,.3fr,.iiq,.rwl">
 
-<input type="file" id="replacePicker" hidden accept="image/*,.psd,.psb,.heic,.heif,.hif,.tif,.tiff,.cr2,.cr3,.nef,.nrw,.arw,.srf,.sr2,.dng,.orf,.rw2,.raf,.pef,.srw,.3fr,.iiq,.rwl">
+<input type="file" id="replacePicker" hidden="" accept="image/*,.psd,.psb,.heic,.heif,.hif,.tif,.tiff,.cr2,.cr3,.nef,.nrw,.arw,.srf,.sr2,.dng,.orf,.rw2,.raf,.pef,.srw,.3fr,.iiq,.rwl">
 
 <dialog id="mhelp">
   <strong>How to edit</strong>
@@ -509,11 +522,12 @@
     <li>Drag a photo onto another to swap them.</li>
     <li>Tap the background photo, then drag to move it or pinch to zoom it.</li>
     <li>Drag the blue handles to resize a frame, or the round arrows button to move it.</li>
+    <li>Drag the circle at the corner to tilt a photo.</li>
   </ul>
   <button type="button" id="mhelpClose">Close</button>
 </dialog>
 
-<canvas id="ghost" aria-hidden="true" hidden></canvas>
+<canvas id="ghost" aria-hidden="true" hidden=""></canvas>
 
 <dialog id="result">
   <strong>Your collage is ready</strong>
@@ -2048,7 +2062,7 @@ function computeFrames(layout, W, H) {
   return list.map((f, i) => {
     const base = { ...f, x: f.x + m, y: f.y + m }, a = adjusted[i];
     if (!a) return base;
-    const n = { ...base, x: a.x * W, y: a.y * H, w: a.w * W, h: a.h * H, z: a.z };
+    const n = { ...base, x: a.x * W, y: a.y * H, w: a.w * W, h: a.h * H, z: a.z, rot: a.rot ?? base.rot };
     if (Array.isArray(f.shape)) n.shape = f.shape.map(([px, py]) => [px * n.w / f.w, py * n.h / f.h]);
     if (f.shape === 'circle') n.w = n.h = Math.min(n.w, n.h);
     else if (f.keep) { // hearts, hexagons and the like never stretch
@@ -2056,8 +2070,19 @@ function computeFrames(layout, W, H) {
       n.w = f.w * k; n.h = f.h * k;
       n.shape = f.shape.map(([px, py]) => [px * k, py * k]);
     }
+    else if (!f.shape && (a.sized || f.print)) { // resized: the photo's shape; a print that only moved: its own
+      const ratio = a.sized ? frameRatio(state.photos[i], f) : f.w / f.h;
+      const w = Math.min(n.w, n.h * ratio), h = w / ratio;
+      n.x += (n.w - w) / 2; n.y += (n.h - h) / 2; n.w = w; n.h = h;
+    }
     return n;
   });
+}
+// width over height of a frame that shows the whole photo, including a print's border
+function frameRatio(p, f) {
+  if (!f.print) return aspectOf(p);
+  const card = cardOf(f.print);
+  return (aspectOf(p) + 2 * card.side) / (1 + card.top + card.foot);
 }
 // resized frames sit on top of their neighbours, most recent last
 const drawOrder = list => list.map((f, i) => i).sort((a, b) => (list[a].z || 0) - (list[b].z || 0));
@@ -2399,10 +2424,10 @@ function selectionRect(i) {
   const [dx, dy] = rotate(r.x + r.w / 2 - f.x - f.w / 2, r.y + r.h / 2 - f.y - f.h / 2, rot);
   return { cx: f.x + f.w / 2 + dx, cy: f.y + f.h / 2 + dy, w: r.w, h: r.h, rot };
 }
-// shapes that only make sense at one proportion
-function keepsShape(i) {
-  const f = frames[i], p = state.photos[i];
-  return f.shape === 'circle' || !!f.keep || (fitOf(p) === 'fit' && (!!f.print || (state.spare !== 'blur' && !f.shape)));
+// resizing never stretches: shaped frames keep their outline, all others take the photo's ratio
+function resizeRatio(i, r) {
+  const f = frames[i];
+  return f.shape ? r.w / r.h : frameRatio(state.photos[i], f);
 }
 function placeSelection() {
   const el = $('sel'), canvas = $('canvas'), r = picked.size > 1 ? null : selectionRect(state.selected);
@@ -2412,33 +2437,86 @@ function placeSelection() {
     left: canvas.offsetLeft + r.cx - r.w / 2 + 'px', top: canvas.offsetTop + r.cy - r.h / 2 + 'px',
     width: r.w + 'px', height: r.h + 'px', transform: 'rotate(' + r.rot + 'rad)'
   });
-  el.classList.toggle('corners', keepsShape(state.selected) || r.w < 70 || r.h < 70);
+  el.classList.add('corners'); // proportional resizing only needs the corners
   // on tiny frames the buttons move above so they don't bury the photo
   el.classList.toggle('tiny', r.w < 124 || r.h < 56);
   el.classList.toggle('attop', r.cy - r.h / 2 < 24);
+  placeSpin(el, r);
 }
-function setFrame(i, r) {
-  const id = currentLayout().id;
-  (state.adjust[id] = state.adjust[id] || {})[i] = {
-    x: (r.cx - r.w / 2) / view.w, y: (r.cy - r.h / 2) / view.h, w: r.w / view.w, h: r.h / view.h, z: ++state.top
+function setFrame(i, r, sized) {
+  const id = currentLayout().id, edits = state.adjust[id] = state.adjust[id] || {};
+  edits[i] = {
+    sized: sized || !!(edits[i] && edits[i].sized),
+    x: (r.cx - r.w / 2) / view.w, y: (r.cy - r.h / 2) / view.h, w: r.w / view.w, h: r.h / view.h, rot: r.rot, z: ++state.top
   };
 }
-function resizedRect(start, sx, sy, dx, dy, lock) {
+// tilting changes only the angle: the frame keeps its place and size
+function setTilt(i, rot) {
+  const f = frames[i], id = currentLayout().id, edits = state.adjust[id] = state.adjust[id] || {};
+  edits[i] = {
+    sized: !!(edits[i] && edits[i].sized),
+    x: f.x / view.w, y: f.y / view.h, w: f.w / view.w, h: f.h / view.h, rot, z: ++state.top
+  };
+}
+// put the tilt circle just outside a corner that is on screen, clear of the other buttons
+function placeSpin(el, r) {
+  const spin = el.querySelector('.spin');
+  if (spin.dataset.held) return; // stays on its corner while being dragged
+  const OFF = 19, tiny = el.classList.contains('tiny'), attop = el.classList.contains('attop');
+  const canvas = $('canvas'), main = canvas.closest('main').getBoundingClientRect(), box = canvas.getBoundingClientRect();
+  const corners = tiny ? (attop ? [[1, -1], [-1, -1]] : [[1, 1], [-1, 1]]) : [[1, -1], [-1, -1], [1, 1], [-1, 1]];
+  const [sx, sy] = corners.find(([sx, sy]) => {
+    const [dx, dy] = rotate(sx * (r.w / 2 + OFF), sy * (r.h / 2 + OFF), r.rot);
+    const x = box.left + r.cx + dx, y = box.top + r.cy + dy;
+    return x > main.left + 15 && x < main.right - 15 && y > main.top + 15 && y < main.bottom - 15;
+  }) || corners[0];
+  spin.style.left = 'calc(' + (sx > 0 ? '100% + ' + OFF : '0% - ' + OFF) + 'px - ' + spin.offsetWidth / 2 + 'px)';
+  spin.style.top = 'calc(' + (sy > 0 ? '100% + ' + OFF : '0% - ' + OFF) + 'px - ' + spin.offsetHeight / 2 + 'px)';
+}
+function bindSpin(el) {
+  const spin = el.querySelector('.spin');
+  let start = null;
+  spin.addEventListener('pointerdown', e => {
+    const r = selectionRect(state.selected);
+    if (e.button !== 0 || !r) return;
+    e.preventDefault();
+    const [x, y] = local(e);
+    start = { i: state.selected, cx: r.cx, cy: r.cy, from: Math.atan2(y - r.cy, x - r.cx), rot: r.rot };
+    spin.dataset.held = '1';
+    spin.setPointerCapture(e.pointerId);
+  });
+  spin.addEventListener('pointermove', e => {
+    if (!start) return;
+    const [x, y] = local(e);
+    let rot = start.rot + Math.atan2(y - start.cy, x - start.cx) - start.from;
+    if (e.shiftKey) rot = Math.round(rot / (Math.PI / 12)) * (Math.PI / 12);
+    rot = Math.atan2(Math.sin(rot), Math.cos(rot)); // stay within half a turn either way
+    if (!start.moved && Math.abs(rot - start.rot) < 0.002) return;
+    start.moved = true;
+    setTilt(start.i, rot);
+    drawStage();
+  });
+  const end = () => {
+    const moved = start && start.moved;
+    start = null;
+    delete spin.dataset.held;
+    if (moved) framesEdited(); else placeSelection();
+  };
+  spin.addEventListener('pointerup', end);
+  spin.addEventListener('pointercancel', end);
+  spin.ondblclick = () => { setTilt(state.selected, 0); framesEdited(); };
+}
+function resizedRect(start, sx, sy, dx, dy, ratio) {
   const MIN = 24, { cx, cy, w: w0, h: h0, rot } = start;
   const [lx, ly] = rotate(dx, dy, -rot);
-  let w = w0 + sx * lx, h = h0 + sy * ly;
+  // the side pulled furthest leads; the other follows from the ratio
+  const wide = w0 + sx * lx, tall = h0 + sy * ly;
+  const byWidth = sx && sy ? Math.abs(wide / w0 - 1) >= Math.abs(tall / h0 - 1) : !!sx;
   // the opposite side stays put, and the frame stops at the canvas edge
   const room = (s, c, size, max) => Math.max(size, rot ? max : s > 0 ? max - (c - size / 2) : s < 0 ? c + size / 2 : 2 * Math.min(c, max - c));
-  const maxW = room(sx, cx, w0, view.w), maxH = room(sy, cy, h0, view.h);
-  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
-  if (lock) {
-    let k = sx && sy ? (Math.abs(w / w0 - 1) > Math.abs(h / h0 - 1) ? w / w0 : h / h0) : sx ? w / w0 : h / h0;
-    k = clamp(k, Math.min(1, MIN / Math.min(w0, h0)), Math.min(maxW / w0, maxH / h0));
-    w = w0 * k; h = h0 * k;
-  } else {
-    w = clamp(w, Math.min(MIN, w0), maxW);
-    h = clamp(h, Math.min(MIN, h0), maxH);
-  }
+  const most = Math.min(room(sx, cx, w0, view.w), room(sy, cy, h0, view.h) * ratio);
+  const least = Math.min(MIN * Math.max(1, ratio), w0, h0 * ratio);
+  const w = Math.max(least, Math.min(most, byWidth ? wide : tall * ratio)), h = w / ratio;
   const [ox, oy] = rotate(sx * (w - w0) / 2, sy * (h - h0) / 2, rot);
   return { cx: cx + ox, cy: cy + oy, w, h, rot };
 }
@@ -2464,7 +2542,8 @@ function bindSelection() {
     handle.addEventListener('pointerdown', e => {
       e.preventDefault();
       const [x, y] = local(e);
-      start = { x, y, i: state.selected, rect: selectionRect(state.selected), lock: keepsShape(state.selected) };
+      const rect = selectionRect(state.selected);
+      start = { x, y, i: state.selected, rect, ratio: resizeRatio(state.selected, rect) };
       handle.setPointerCapture(e.pointerId);
     });
     handle.addEventListener('pointermove', e => {
@@ -2474,8 +2553,8 @@ function bindSelection() {
       start.moved = true;
       const h = handle.dataset.h;
       setFrame(start.i, h
-        ? resizedRect(start.rect, h.includes('w') ? -1 : h.includes('e') ? 1 : 0, h.includes('n') ? -1 : h.includes('s') ? 1 : 0, dx, dy, start.lock || e.shiftKey)
-        : movedRect(start.rect, dx, dy));
+        ? resizedRect(start.rect, h.includes('w') ? -1 : h.includes('e') ? 1 : 0, h.includes('n') ? -1 : h.includes('s') ? 1 : 0, dx, dy, start.ratio)
+        : movedRect(start.rect, dx, dy), !!h);
       drawStage();
     });
     const end = () => { if (start && start.moved) framesEdited(); start = null; };
@@ -2483,6 +2562,7 @@ function bindSelection() {
     handle.addEventListener('pointercancel', end);
   });
   el.querySelector('.turn').onclick = rotateSelected;
+  bindSpin(el);
   el.querySelector('.del').onclick = () => removePhoto(state.selected);
   $('stage').addEventListener('pointerdown', e => { if (e.target === $('stage') && (state.selected >= 0 || bgSelected)) select(-1); });
 }
@@ -2518,6 +2598,7 @@ function renderLayoutList() {
   const host = $('layoutList');
   const job = ++thumbJob;
   const usable = visibleLayouts(), queue = [];
+  $('keyHint').hidden = usable.length < 2;
   $('layoutCount').textContent = usable.length ? usable.length + ' for ' + state.photos.length + (state.photos.length === 1 ? ' photo' : ' photos') : '';
   const cropNote = state.fit === 'fit' && state.layouts.some(l => l.crops);
   const listed = usable.map(l => [l.group, l.id, l.name].join(':')).join('|') + cropNote;
@@ -2643,6 +2724,49 @@ function paintThumb(canvas, layout) {
   canvas.style.width = w / 2 + 'px';
   canvas.style.height = h / 2 + 'px';
   renderCollage(canvas.getContext('2d'), canvas.width, canvas.height, layout, p => p.thumb);
+}
+// arrow keys move from collage to collage, following the grid the list shows:
+// left and right step along it, up and down go to the one above or below,
+// carrying on past section headings
+let columnGoal = null; // keeps up and down in one column past a row holding a single collage
+function browseLayouts(key) {
+  const thumbs = [...$('layoutList').querySelectorAll('.thumb')];
+  if (!thumbs.length) return;
+  const wrap = (i, n) => (i + n) % n;
+  const at = Math.max(0, thumbs.findIndex(b => b.dataset.id === state.layoutId));
+  const step = key === 'ArrowRight' || key === 'ArrowDown' ? 1 : -1;
+  let next = thumbs[wrap(at + step, thumbs.length)], column = null;
+  // the list is hidden in some views: up and down then just step along it
+  if ((key === 'ArrowUp' || key === 'ArrowDown') && thumbs[at].offsetParent) {
+    const rows = [];
+    let last = null;
+    for (const b of thumbs) {
+      if (!last || last.parentNode !== b.parentNode || last.offsetTop !== b.offsetTop) rows.push([]);
+      rows[rows.length - 1].push(b);
+      last = b;
+    }
+    const r = rows.findIndex(row => row.includes(thumbs[at]));
+    column = columnGoal && columnGoal.id === state.layoutId ? columnGoal.column : rows[r].indexOf(thumbs[at]);
+    const row = rows[wrap(r + step, rows.length)];
+    next = row[Math.min(column, row.length - 1)];
+  }
+  const id = next.dataset.id;
+  columnGoal = column === null ? null : { id, column };
+  selectLayout(id);
+  next.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  $('status2').textContent = next.title + ', ' + (thumbs.indexOf(next) + 1) + ' of ' + thumbs.length;
+}
+function bindLayoutKeys() {
+  window.addEventListener('keydown', e => {
+    if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) return;
+    if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+    // a selected photo or background keeps the arrows for positioning; form controls keep their own
+    if (picked.size || state.selected >= 0 || bgSelected || importing || drag || bgDrag) return;
+    if (e.target.matches('input, select, textarea') || !$('exportPanel').hidden || document.querySelector('dialog[open]')) return;
+    if (!state.photos.length) return;
+    e.preventDefault();
+    browseLayouts(e.key);
+  });
 }
 function selectLayout(id) {
   state.layoutId = id;
@@ -3361,7 +3485,7 @@ function bindCanvas() {
     else if (p && e.key.startsWith('Arrow') && (e.shiftKey || e.altKey)) {
       const dx = { ArrowLeft: -8, ArrowRight: 8 }[e.key] || 0, dy = { ArrowUp: -8, ArrowDown: 8 }[e.key] || 0;
       const r = selectionRect(state.selected);
-      setFrame(state.selected, e.altKey ? movedRect(r, dx, dy) : resizedRect(r, dx ? 1 : 0, dy ? 1 : 0, dx, dy, keepsShape(state.selected)));
+      setFrame(state.selected, e.altKey ? movedRect(r, dx, dy) : resizedRect(r, dx ? 1 : 0, dy ? 1 : 0, dx, dy, resizeRatio(state.selected, r)), !e.altKey);
       framesEdited(); e.preventDefault();
     }
     else if (p && e.key.startsWith('Arrow')) {
@@ -3860,7 +3984,7 @@ const ACTIONS = [
   ['zoomout', 'Zoom out', () => editPhoto(p => { p.zoom = Math.max(1, p.zoom / 1.15); })],
   ['earlier', 'Earlier', () => movePhoto(state.selected, state.selected - 1)],
   ['later', 'Later', () => movePhoto(state.selected, state.selected + 1)],
-  ['reset', 'Reset size', () => resetFrames(state.selected)]
+  ['reset', 'Reset frame', () => resetFrames(state.selected)]
 ];
 
 function syncMobile() {
@@ -4034,10 +4158,21 @@ function setupMobile() {
   applyMode();
 }
 
+// A copy made with "Save Page As" already holds the controls built at startup:
+// clear them first, so they are never shown twice
+function clearSavedControls() {
+  for (const el of document.querySelectorAll('#sizes, #mtabs, .mside, #mactions')) el.textContent = '';
+  document.querySelectorAll('header button.mi[aria-label=Help], .mspare, .mrange > svg.mi, .mrange > output.mi').forEach(el => el.remove());
+  document.querySelectorAll('slide-area').forEach(area => area.replaceWith(...area.childNodes));
+}
+
+clearSavedControls();
 init();
 setupMobile();
+bindLayoutKeys();
 document.querySelectorAll('input[type=range]').forEach(guardSlider);
 
 </script>
-</body>
-</html>
+
+
+</body></html>
