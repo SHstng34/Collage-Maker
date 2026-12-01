@@ -110,12 +110,18 @@
   #sel [data-h=sw] { left: 0; top: 100%; cursor: nesw-resize; }
   #sel [data-h=w] { left: 0; top: 50%; cursor: ew-resize; }
   #sel.corners [data-h=n], #sel.corners [data-h=e], #sel.corners [data-h=s], #sel.corners [data-h=w] { display: none; }
-  #sel .grip, #sel .del { width: 26px; height: 26px; padding: 0; border-radius: 50%; display: grid; place-items: center; box-shadow: 0 1px 5px rgba(0,0,0,.4); }
+  #sel .grip, #sel .turn, #sel .del { width: 26px; height: 26px; padding: 0; border-radius: 50%; display: grid; place-items: center; box-shadow: 0 1px 5px rgba(0,0,0,.4); }
   #sel .grip { left: 10px; top: 10px; cursor: move; border-color: #fff; }
+  #sel .turn { left: calc(50% - 13px); top: 10px; border-color: #fff; font-size: 17px; line-height: 1; }
   #sel .del { right: 10px; top: 10px; background: var(--mark); border: 1.5px solid #fff; color: #fff; font-size: 19px; line-height: 1; }
-  #sel.tiny .grip { left: calc(50% - 29px); top: -36px; }
-  #sel.tiny .del { right: calc(50% - 29px); top: -36px; }
-  #sel.tiny.attop .grip, #sel.tiny.attop .del { top: calc(100% + 10px); }
+  #sel.tiny .grip { left: calc(50% - 45px); top: -36px; }
+  #sel.tiny .turn { top: -36px; }
+  #sel.tiny .del { right: calc(50% - 45px); top: -36px; }
+  #sel.tiny.attop .grip, #sel.tiny.attop .turn, #sel.tiny.attop .del { top: calc(100% + 10px); }
+  #delMany { position: absolute; z-index: 2; top: 10px; left: 50%; transform: translateX(-50%); height: 36px; padding: 0 18px; white-space: nowrap; background: #d3271a; border: 2px solid #fff; border-radius: 18px; color: #fff; font-weight: 700; box-shadow: 0 2px 10px rgba(0,0,0,.35); }
+  #delMany:hover { background: #b01f14; }
+  #delMany:hover:not(:disabled) { border-color: #fff; }
+  .busy #delMany { display: none; }
   #notice { top: 12px; background: #fff; border-left: 4px solid var(--mark); padding: 10px 12px; display: flex; gap: 10px; align-items: start; box-shadow: 0 3px 14px rgba(0,0,0,.18); max-height: 40%; overflow: auto; }
   #notice ul { margin: 0; padding-left: 16px; flex: 1; overflow-wrap: anywhere; }
 
@@ -277,7 +283,7 @@
   body.mobile #mdock #mactions button:disabled { opacity: .35; }
 
   /* Selection on the canvas: pill handles on the edges */
-  body.mobile #sel .del { display: none; }
+  body.mobile #sel .del, body.mobile #sel .turn { display: none; }
   body.mobile #sel [data-h] { width: 30px; height: 30px; margin: -15px; }
   body.mobile #sel [data-h]::after { width: 12px; height: 12px; border: 0; border-radius: 50%; background: #55c1e0; box-shadow: 0 1px 3px rgba(0,0,0,.45); }
   body.mobile #sel [data-h=e], body.mobile #sel [data-h=w] { width: 30px; height: 48px; margin: -24px -15px; }
@@ -289,6 +295,20 @@
   body.mobile #mhelp[open] { max-width: min(360px, 92vw); }
   #mhelp ul { padding-left: 18px; margin: 10px 0 14px; font-size: 14px; }
   #mhelp li { margin-bottom: 6px; }
+
+  /* Devices under 8 inches: sliders sit on the left and leave the right side free for the
+     scrolling thumb. On larger screens the wrapper has no effect at all. */
+  slide-area { display: contents; }
+  @media (max-width: 760px), (pointer: coarse) and (max-height: 700px) {
+    slide-area { display: block; width: 58%; padding: 4px 0; touch-action: pan-y; cursor: pointer; }
+    slide-area input[type=range] { display: block; pointer-events: none; }
+    label.field:has(> slide-area) { display: flex; align-items: center; gap: 10px; }
+    label.field > slide-area { order: -1; flex: 0 0 58%; }
+    label.field:has(> slide-area) > span { margin: 0; flex: 1; min-width: 0; }
+    label.field:has(> slide-area) output { float: none; display: block; }
+    body.mobile #mdock .mrange > slide-area { flex: 0 0 58%; }
+    body.mobile #mdock .mrange output { margin-left: auto; }
+  }
 
   /* phone held sideways: controls move to the right */
   @media (orientation: landscape) and (max-height: 500px) {
@@ -361,6 +381,7 @@
         <button type="button" class="grip" aria-label="Move frame" title="Drag to move this frame">
           <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M8 1v14M1 8h14M8 1 6 3M8 1l2 2M8 15l-2-2M8 15l2-2M1 8l2-2M1 8l2 2M15 8l-2-2M15 8l-2 2" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
+        <button type="button" class="turn" aria-label="Rotate this photo clockwise" title="Rotate clockwise (R)">↻</button>
         <button type="button" class="del" aria-label="Remove this photo" title="Remove this photo">×</button>
       </div>
       <div class="drop">
@@ -369,6 +390,7 @@
         <button type="button" class="primary" data-add>Choose files</button>
       </div>
     </div>
+    <button type="button" id="delMany" hidden></button>
     <div id="importing" hidden>
       <strong role="status">Importing…</strong>
     </div>
@@ -415,8 +437,8 @@
       <span>by</span>
       <input type="number" id="customH" min="1" step="any" value="3" aria-label="Custom height">
     </div>
-    <label class="field"><span>Space between photos</span><input type="range" id="spacing" min="0" max="6" step="0.1" value="1.2"></label>
-    <label class="field"><span>Outer border</span><input type="range" id="margin" dir="rtl" min="0" max="10" step="0.1" value="0"></label>
+    <label class="field"><span>Space between photos</span><input type="range" id="spacing" min="0" max="6" step="0.1" value="2"></label>
+    <label class="field"><span>Outer border</span><input type="range" id="margin" dir="rtl" min="0" max="10" step="0.1" value="4.1"></label>
     <label class="field"><span>Corner rounding</span><input type="range" id="radius" min="0" max="12" step="0.2" value="0"></label>
     <div class="field">
       <span>Background</span>
@@ -437,6 +459,7 @@
           <div class="pair"><button type="button" id="backdropReplace">Replace</button><button type="button" id="backdropRemove">Remove</button></div>
         </div>
         <label class="field"><span>Background brightness <output id="brightnessValue">100%</output></span><input type="range" id="brightness" min="20" max="180" step="1" value="100"></label>
+        <label class="field"><span>Background zoom <output id="bgZoomValue">100%</output></span><input type="range" id="bgZoom" min="1" max="3" step="0.01" value="1"></label>
         <p class="hint" id="backdropHint"></p>
       </div>
     </div>
@@ -447,11 +470,11 @@
 
     <div class="block photoblock">
       <h2>Photo</h2>
-      <p class="hint" id="photoHint" hidden>Click a photo to adjust it. Drag the square handles to resize its frame, or drag the photo onto another to swap them. Ctrl or ⌘-click selects several; Delete removes them.</p>
+      <p class="hint" id="photoHint" hidden>Click a photo to adjust it. Drag the square handles to resize its frame, or drag the photo onto another to swap them. Ctrl or ⌘-click selects several. R rotates clockwise; Delete removes.</p>
       <div id="multiPanel" hidden>
         <p><strong id="multiCount"></strong></p>
-        <div class="pair"><button type="button" id="removeMany">Remove</button><button type="button" id="clearSelection">Deselect</button></div>
-        <p class="hint">Ctrl or ⌘-click to add or take away photos. The Delete key removes them.</p>
+        <div class="pair"><button type="button" id="rotateMany" title="Rotate clockwise (R)">Rotate (R)</button><button type="button" id="removeMany">Remove</button><button type="button" id="clearSelection">Deselect</button></div>
+        <p class="hint">Ctrl or ⌘-click to add or take away photos. R rotates them; the Delete key removes them.</p>
       </div>
       <div id="photoPanel" hidden>
         <div id="photoName"></div>
@@ -463,7 +486,7 @@
         <label class="field"><span>Zoom</span><input type="range" id="zoom" min="1" max="4" step="0.01" value="1"></label>
         <p class="hint" id="zoomHint"></p>
         <div class="pair"><button type="button" id="earlier">Move earlier</button><button type="button" id="later">Move later</button></div>
-        <div class="pair"><button type="button" id="rotate">Rotate</button><button type="button" id="removeBtn">Remove</button></div>
+        <div class="pair"><button type="button" id="rotate" title="Rotate clockwise (R)">Rotate (R)</button><button type="button" id="removeBtn">Remove</button></div>
         <div class="pair"><button type="button" id="resetFrame">Reset frame size</button></div>
         <p class="hint">Resizing changes only this frame. Hold Shift to keep its proportions.</p>
       </div>
@@ -484,6 +507,7 @@
     <li>Drag a photo to choose which part shows.</li>
     <li>Pinch to zoom the selected photo.</li>
     <li>Drag a photo onto another to swap them.</li>
+    <li>Tap the background photo, then drag to move it or pinch to zoom it.</li>
     <li>Drag the blue handles to resize a frame, or the round arrows button to move it.</li>
   </ul>
   <button type="button" id="mhelpClose">Close</button>
@@ -1934,6 +1958,8 @@ function extraLayouts(n, seed, getWord) {
 <script>
 /* ---------- App state, rendering, interaction, export ---------- */
 const $ = id => document.getElementById(id);
+// space between photos and outer border, as % of the canvas's short side
+const DEFAULT_BORDERS = { spacing: 2, margin: 4.1, radius: 0 };
 const THUMB_MAX = 260, MAX_PHOTOS = 200, BACKDROP_MAX = 2400;
 // large sets get smaller on-screen copies to save memory; export reads the originals
 const previewMax = count => (count <= 60 ? 1800 : count <= 120 ? 1200 : 800);
@@ -1972,10 +1998,11 @@ const EXTRA_GROUPS = ['cuts', 'windows', 'silhouette', 'pattern', 'film'];
 const state = {
   photos: [], layouts: [], layoutId: null, selected: -1,
   size: 'square', customW: 4, customH: 3,
-  fit: 'fill', spacing: 1.2, margin: 0, radius: 0,
+  fit: 'fill', ...DEFAULT_BORDERS,
   bg: '#ffffff', transparent: false, spare: 'bg', shadow: true,
   seed: 1, word: '2027',
   backdrop: null, brightness: 100, // optional background photo
+  bgZoom: 1, bgX: 0, bgY: 0, // how it has been zoomed and moved
   adjust: {}, top: 0 // frames the user has resized or moved, per layout
 };
 let frames = [], view = { w: 0, h: 0 }, layoutKey = '', setKey = '', nextId = 1, drag = null;
@@ -2266,10 +2293,14 @@ function startLayer(ctx, layout, W, H, reuse) {
     }
   };
 }
-// the background photo covers the whole canvas, centred; brightness 100 leaves it as it is
+// the background photo always covers the whole canvas; it can be zoomed and moved within that
+function backdropRect(W, H, img) {
+  const k = Math.max(W / img.width, H / img.height) * state.bgZoom, w = img.width * k, h = img.height * k;
+  return { x: (W - w) * (0.5 - state.bgX / 2), y: (H - h) * (0.5 - state.bgY / 2), w, h };
+}
+// brightness 100 leaves the photo as it is
 function drawBackdrop(ctx, W, H, img) {
-  const k = Math.max(W / img.width, H / img.height), w = img.width * k, h = img.height * k;
-  const x = (W - w) / 2, y = (H - h) / 2, level = state.brightness / 100;
+  const { x, y, w, h } = backdropRect(W, H, img), level = state.brightness / 100;
   ctx.save();
   ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip();
   ctx.drawImage(img, x, y, w, h);
@@ -2350,6 +2381,12 @@ function paintStage() {
   if (drag && drag.lifted) wash(drag.i, 'rgba(245,245,245,.72)');
   else state.photos.forEach((p, i) => { if (picked.has(p.id)) outline(i, mark); });
   if (drag && drag.target >= 0) { wash(drag.target, isMobile() ? 'rgba(67,182,214,.34)' : 'rgba(211,39,26,.28)'); outline(drag.target, mark, [8, 6]); }
+  if (bgSelected) { // red dashed edge: the background is what moves now
+    ctx.save();
+    ctx.lineWidth = 5; ctx.strokeStyle = '#fff'; ctx.strokeRect(2.5, 2.5, w - 5, h - 5);
+    ctx.setLineDash([10, 7]); ctx.lineWidth = 3; ctx.strokeStyle = mark; ctx.strokeRect(2.5, 2.5, w - 5, h - 5);
+    ctx.restore();
+  }
   placeSelection();
 }
 
@@ -2377,7 +2414,7 @@ function placeSelection() {
   });
   el.classList.toggle('corners', keepsShape(state.selected) || r.w < 70 || r.h < 70);
   // on tiny frames the buttons move above so they don't bury the photo
-  el.classList.toggle('tiny', r.w < 84 || r.h < 56);
+  el.classList.toggle('tiny', r.w < 124 || r.h < 56);
   el.classList.toggle('attop', r.cy - r.h / 2 < 24);
 }
 function setFrame(i, r) {
@@ -2410,9 +2447,7 @@ function movedRect(start, dx, dy) {
   return { ...start, cx: along(start.cx, dx, start.w, view.w), cy: along(start.cy, dy, start.h, view.h) };
 }
 function framesEdited() {
-  const id = currentLayout() && currentLayout().id;
-  const canvas = document.querySelector('.thumb[data-id="' + id + '"] canvas');
-  if (canvas) paintThumb(canvas, currentLayout());
+  renderLayoutList();
   renderPanel();
   drawStage();
 }
@@ -2447,15 +2482,16 @@ function bindSelection() {
     handle.addEventListener('pointerup', end);
     handle.addEventListener('pointercancel', end);
   });
+  el.querySelector('.turn').onclick = rotateSelected;
   el.querySelector('.del').onclick = () => removePhoto(state.selected);
-  $('stage').addEventListener('pointerdown', e => { if (e.target === $('stage') && state.selected >= 0) select(-1); });
+  $('stage').addEventListener('pointerdown', e => { if (e.target === $('stage') && (state.selected >= 0 || bgSelected)) select(-1); });
 }
 
 /* --- Layout list --- */
 function refreshLayouts(force) {
   const n = state.photos.length;
   const ratio = state.size === 'auto' ? 1 : canvasRatio();
-  const key = [n, ratio.toFixed(4), state.seed, state.photos.map(p => p.id).sort((a, b) => a - b).join(), state.photos.reduce((s, p) => s + p.rot, 0)].join('|');
+  const key = [n, ratio.toFixed(4), state.seed, state.photos.map(p => p.id).sort((a, b) => a - b).join(), state.photos.map(p => p.id + ':' + p.rot).sort().join()].join('|');
   const members = [n, state.seed, state.photos.map(p => p.id).sort((a, b) => a - b).join()].join('|');
   if (members !== setKey) { setKey = members; state.adjust = {}; }
   else if (key !== layoutKey) {
@@ -2481,10 +2517,18 @@ let thumbJob = 0, thumbsDone = Promise.resolve();
 function renderLayoutList() {
   const host = $('layoutList');
   const job = ++thumbJob;
-  const scrolledTo = host.scrollLeft;
-  host.textContent = '';
   const usable = visibleLayouts(), queue = [];
   $('layoutCount').textContent = usable.length ? usable.length + ' for ' + state.photos.length + (state.photos.length === 1 ? ' photo' : ' photos') : '';
+  const cropNote = state.fit === 'fit' && state.layouts.some(l => l.crops);
+  const listed = usable.map(l => [l.group, l.id, l.name].join(':')).join('|') + cropNote;
+  // same layouts as are already showing: keep them on screen and only change the pictures
+  if (usable.length && host.dataset.listed === listed) {
+    thumbsDone = refreshThumbs(job, usable);
+    return;
+  }
+  host.dataset.listed = listed;
+  const scrolledTo = host.scrollLeft;
+  host.textContent = '';
   if (!usable.length) {
     host.innerHTML = '<p class="hint">Layouts appear here once you add photos.</p>';
     return;
@@ -2512,7 +2556,7 @@ function renderLayoutList() {
     }
     host.appendChild(section);
   }
-  if (state.fit === 'fit' && state.layouts.some(l => l.crops)) {
+  if (cropNote) {
     const p = document.createElement('p');
     p.className = 'hint';
     p.textContent = 'Shapes and overlapping layouts are hidden because they would cover or crop photos.';
@@ -2531,6 +2575,65 @@ function renderLayoutList() {
     };
     step();
   });
+}
+// redraw every thumbnail out of sight, then change them all together
+function refreshThumbs(job, usable) {
+  const byId = new Map(usable.map(l => [l.id, l])), ready = [];
+  const queue = [...$('layoutList').querySelectorAll('.thumb')].map(b => {
+    b.setAttribute('aria-pressed', b.dataset.id === state.layoutId);
+    return [b.querySelector('canvas'), byId.get(b.dataset.id)];
+  });
+  return new Promise(resolve => {
+    const step = () => {
+      if (job !== thumbJob) return resolve();
+      const until = performance.now() + 14;
+      while (queue.length && performance.now() < until) {
+        const [canvas, layout] = queue.shift(), next = document.createElement('canvas');
+        paintThumb(next, layout);
+        ready.push([canvas, next]);
+      }
+      if (queue.length) return setTimeout(step, 0);
+      fadeThumbs(job, ready);
+      resolve();
+    };
+    step();
+  });
+}
+const THUMB_FADE_MS = 600;
+function fadeThumbs(job, ready) {
+  // no animation while importing (the list is hidden) or if the device asks for less motion
+  const instant = importing || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const items = ready.map(([canvas, next]) => {
+    const old = makeCanvas(canvas.width, canvas.height);
+    old.getContext('2d').drawImage(canvas, 0, 0);
+    canvas.width = next.width;
+    canvas.height = next.height;
+    canvas.style.width = next.style.width;
+    canvas.style.height = next.style.height;
+    return { ctx: canvas.getContext('2d'), old, next };
+  });
+  // a true crossfade: the two pictures' weights always add up to one, so nothing dips or blinks
+  const mix = t => items.forEach(({ ctx, old, next }) => {
+    ctx.save();
+    ctx.clearRect(0, 0, next.width, next.height);
+    ctx.globalAlpha = 1 - t;
+    ctx.drawImage(old, 0, 0, next.width, next.height);
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.globalAlpha = t;
+    ctx.drawImage(next, 0, 0);
+    ctx.restore();
+  });
+  if (instant) return mix(1);
+  mix(0);
+  let from = null;
+  const frame = now => {
+    if (job !== thumbJob) return; // a newer change carries on from what is showing now
+    if (from === null) from = now;
+    const t = Math.min(1, (now - from) / THUMB_FADE_MS);
+    mix(t * t * (3 - 2 * t)); // ease in and out
+    if (t < 1) requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
 }
 function paintThumb(canvas, layout) {
   const r = canvasRatio(layout), box = 164;
@@ -2612,6 +2715,8 @@ function renderPanel() {
   $('photoHint').hidden = !!p || many || !state.photos.length;
   $('multiPanel').hidden = !many;
   $('multiCount').textContent = picked.size + ' photos selected';
+  $('delMany').hidden = !many;
+  $('delMany').textContent = '× Delete ' + picked.size + ' photos';
   syncMobile();
   if (!p) return;
   $('photoName').textContent = p.name;
@@ -2628,7 +2733,9 @@ function renderPanel() {
 }
 /* picked holds the ids of every selected photo; state.selected is the one clicked last */
 const picked = new Set();
+let bgSelected = false, bgDrag = null; // the background photo can be selected instead of a photo
 function syncSelection() {
+  if (!state.backdrop) bgSelected = false;
   const here = new Set(state.photos.map(p => p.id));
   picked.forEach(id => { if (!here.has(id)) picked.delete(id); });
   const p = state.photos[state.selected];
@@ -2639,6 +2746,7 @@ function syncSelection() {
 function toggleSelect(i) {
   const p = state.photos[i];
   if (!p) return;
+  bgSelected = false;
   if (picked.delete(p.id)) {
     const last = [...picked].pop();
     state.selected = state.photos.findIndex(q => q.id === last);
@@ -2646,6 +2754,7 @@ function toggleSelect(i) {
   showSelection();
 }
 function select(i) {
+  bgSelected = false;
   state.selected = i;
   picked.clear();
   if (state.photos[i]) picked.add(state.photos[i].id);
@@ -2690,10 +2799,55 @@ function removePhoto(i) {
 }
 const removeSelected = () => removePhotos(new Set(picked));
 
+/* --- Moving the background photo --- */
+function resetBackdropPlace() { state.bgZoom = 1; state.bgX = state.bgY = 0; }
+const clampUnit = v => Math.max(-1, Math.min(1, v));
+function selectBackdrop() {
+  if (!state.backdrop || bgSelected) return;
+  select(-1);
+  bgSelected = true;
+  if (isMobile() && !$('mdock').classList.contains('collapsed')) showTab('bg');
+  drawStage();
+  toast(isMobile() ? 'Drag to move the background. Tap a photo when done.' : 'Drag to move the background. Click a photo when done.');
+}
+// can the background be seen (and so be grabbed) at this point?
+function showsBackground(x, y, over) {
+  if (over < 0) return true;
+  const layout = currentLayout();
+  if (!layout.mask) return false;
+  // word layouts: the frames are trimmed to the letters, so look at the mask itself
+  const c = makeCanvas(view.w, view.h), ctx = c.getContext('2d', { willReadFrequently: true });
+  const m = state.margin / 100 * Math.min(view.w, view.h);
+  layout.mask(ctx, m, m, view.w - 2 * m, view.h - 2 * m);
+  return ctx.getImageData(Math.max(0, Math.min(c.width - 1, x)), Math.max(0, Math.min(c.height - 1, y)), 1, 1).data[3] < 90;
+}
+const backdropSlack = () => {
+  const r = backdropRect(view.w, view.h, state.backdrop.preview);
+  return [r.w - view.w, r.h - view.h];
+};
+// move from a starting position by dx, dy screen pixels
+function moveBackdrop(fromX, fromY, dx, dy) {
+  let [sx, sy] = backdropSlack();
+  // a photo that only just covers the canvas has nowhere to go that way: enlarge it a little
+  if (state.bgZoom < 1.2 && ((Math.abs(dx) > 3 && sx < view.w * 0.1) || (Math.abs(dy) > 3 && sy < view.h * 0.1))) {
+    state.bgZoom = 1.2;
+    [sx, sy] = backdropSlack();
+    syncBackdrop();
+  }
+  if (sx > 0.5) state.bgX = clampUnit(fromX + 2 * dx / sx);
+  if (sy > 0.5) state.bgY = clampUnit(fromY + 2 * dy / sy);
+  drawStage();
+}
+function zoomBackdrop(z) {
+  state.bgZoom = Math.max(1, Math.min(3, z));
+  syncBackdrop();
+  drawStage();
+}
+
 /* ---------- Undo and redo ----------
    Each step is a snapshot of everything that shapes the collage. Photos are kept
    by reference, so history costs very little memory. */
-const SETTINGS = ['layoutId', 'size', 'customW', 'customH', 'fit', 'spacing', 'margin', 'radius', 'bg', 'transparent', 'spare', 'seed', 'word', 'backdrop', 'brightness', 'top'];
+const SETTINGS = ['layoutId', 'size', 'customW', 'customH', 'fit', 'spacing', 'margin', 'radius', 'bg', 'transparent', 'spare', 'seed', 'word', 'backdrop', 'brightness', 'bgZoom', 'bgX', 'bgY', 'top'];
 const PER_PHOTO = ['rot', 'zoom', 'panX', 'panY', 'fit', 'flipX', 'flipY'];
 let current = null, past = [], future = [], commitTimer, held = false;
 
@@ -2737,7 +2891,7 @@ function restore(step) {
   updateExportLabel();
 }
 function travel(from, to) {
-  if (drag || importing) return;
+  if (drag || bgDrag || importing) return;
   commit();
   if (!from().length) return;
   to().push(current);
@@ -2779,14 +2933,18 @@ function bindHistory() {
       if (key === 'y' || e.shiftKey) redo(); else undo();
       return;
     }
-    if (cmd || importing || drag) return;
+    if (cmd || importing || drag || bgDrag) return;
     if (!e.repeat && !['Shift', 'Control', 'Meta', 'Alt'].includes(e.key)) commit();
-    if ((e.key === 'Delete' || e.key === 'Backspace') && picked.size) { e.preventDefault(); removeSelected(); }
-    else if (e.key === 'Escape' && picked.size) select(-1);
+    if (key === 'r' && !e.altKey && picked.size && !e.target.matches('select') && !$('mhelp').open) {
+      e.preventDefault();
+      if (!e.repeat) rotateSelected(); // one turn per press
+    }
+    else if ((e.key === 'Delete' || e.key === 'Backspace') && picked.size) { e.preventDefault(); removeSelected(); }
+    else if (e.key === 'Escape' && (picked.size || bgSelected)) select(-1);
   }, true);
   $('undoBtn').onclick = undo;
   $('redoBtn').onclick = redo;
-  $('removeMany').onclick = removeSelected;
+  $('removeMany').onclick = $('delMany').onclick = removeSelected;
   $('clearSelection').onclick = () => select(-1);
 }
 
@@ -2801,6 +2959,20 @@ function movePhoto(from, to) {
   state.photos.splice(to, 0, p);
   state.selected = to;
   photosChanged();
+}
+
+// a quarter turn clockwise for every selected photo
+function rotateSelected() {
+  const list = state.photos.filter(p => picked.has(p.id));
+  if (!list.length || importing) return;
+  commit();
+  list.forEach(p => {
+    p.rot = (p.rot + 90) % 360;
+    [p.flipX, p.flipY] = [p.flipY, p.flipX];
+    p.panX = p.panY = 0;
+  });
+  photosChanged();
+  commit();
 }
 
 /* --- Adding files --- */
@@ -2889,6 +3061,7 @@ async function runImport() {
         if (backdrop) {
           state.backdrop = backdrop;
           state.brightness = 100;
+          resetBackdropPlace();
           state.transparent = false;
           syncControls();
         }
@@ -2941,11 +3114,13 @@ function syncBackdrop() {
   $('backdropPanel').hidden = !b;
   $('brightness').value = state.brightness;
   $('brightnessValue').textContent = state.brightness + '%';
+  $('bgZoom').value = state.bgZoom;
+  $('bgZoomValue').textContent = Math.round(state.bgZoom * 100) + '%';
   if (!b) return;
   const c = $('backdropThumb').getContext('2d'), side = Math.min(b.thumb.width, b.thumb.height);
   c.drawImage(b.thumb, (b.thumb.width - side) / 2, (b.thumb.height - side) / 2, side, side, 0, 0, 112, 112);
   $('backdropThumb').title = b.name;
-  $('backdropHint').textContent = 'It shows through the gaps, the border and around shapes.' +
+  $('backdropHint').textContent = 'Click it on the collage, then drag to move it. It shows through the gaps, the border and around shapes.' +
     (state.margin < 2 ? ' To see more of it, slide Outer border to the left.' : '');
 }
 // alsoChange is applied in the same undo step
@@ -2954,6 +3129,7 @@ function removeBackdrop(alsoChange) {
   commit();
   state.backdrop = null;
   state.brightness = 100;
+  resetBackdropPlace();
   if (alsoChange) alsoChange();
   syncBackdrop();
   restyle(false);
@@ -3050,6 +3226,12 @@ function bindCanvas() {
       fingers.set(e.pointerId, [e.clientX, e.clientY]);
       if (fingers.size > 1) { // a second finger turns the gesture into a zoom
         const p = state.photos[state.selected];
+        if (bgSelected) {
+          if (bgDrag) { state.bgX = bgDrag.bgX; state.bgY = bgDrag.bgY; bgDrag = null; }
+          if (!pinch) { pinch = { bg: true, from: Math.max(20, spread()), zoom: state.bgZoom }; canvas.setPointerCapture(e.pointerId); }
+          drawStage();
+          return;
+        }
         if (drag) { const q = state.photos[drag.i]; q.panX = drag.panX; q.panY = drag.panY; drag = null; hideGhost(); drawStage(); }
         if (p && fitOf(p) === 'fill' && !pinch) { pinch = { p, from: Math.max(20, spread()), zoom: p.zoom }; canvas.setPointerCapture(e.pointerId); }
         return;
@@ -3058,6 +3240,14 @@ function bindCanvas() {
     const [x, y] = local(e), i = hit(x, y);
     if (finishSwap(i)) return;
     if (e.ctrlKey || e.metaKey) { if (i >= 0) toggleSelect(i); return; }
+    const onBg = !!state.backdrop && showsBackground(x, y, i);
+    if (onBg || bgSelected) {
+      selectBackdrop();
+      // a plain click on a photo (no drag) leaves background mode and selects it
+      bgDrag = { x, y, bgX: state.bgX, bgY: state.bgY, photo: onBg ? -1 : i, moved: false };
+      canvas.setPointerCapture(e.pointerId);
+      return;
+    }
     select(i);
     if (i < 0) return;
     const p = state.photos[i];
@@ -3067,7 +3257,8 @@ function bindCanvas() {
   canvas.addEventListener('pointermove', e => {
     if (fingers.has(e.pointerId)) fingers.set(e.pointerId, [e.clientX, e.clientY]);
     if (pinch) {
-      if (fingers.size > 1) {
+      if (fingers.size > 1 && pinch.bg) zoomBackdrop(pinch.zoom * spread() / pinch.from);
+      else if (fingers.size > 1) {
         pinch.p.zoom = Math.max(1, Math.min(4, pinch.zoom * spread() / pinch.from));
         $('zoom').value = pinch.p.zoom;
         drawStage();
@@ -3075,7 +3266,19 @@ function bindCanvas() {
       return;
     }
     const [x, y] = local(e);
-    if (!drag) { canvas.style.cursor = hit(x, y) >= 0 ? 'grab' : 'default'; return; }
+    if (bgDrag) {
+      const dx = x - bgDrag.x, dy = y - bgDrag.y;
+      if (!bgDrag.moved && Math.hypot(dx, dy) < 4) return;
+      bgDrag.moved = true;
+      canvas.style.cursor = 'grabbing';
+      moveBackdrop(bgDrag.bgX, bgDrag.bgY, dx, dy);
+      return;
+    }
+    if (!drag) {
+      const over = hit(x, y);
+      canvas.style.cursor = bgSelected || (state.backdrop && showsBackground(x, y, over)) ? 'move' : over >= 0 ? 'grab' : 'default';
+      return;
+    }
     const dx = x - drag.x, dy = y - drag.y;
     const p = state.photos[drag.i], f = frames[drag.i];
     const box = photoBox(p, f), d = placement(p, box);
@@ -3109,6 +3312,14 @@ function bindCanvas() {
   const end = e => {
     fingers.delete(e.pointerId);
     if (pinch && fingers.size < 2) { pinch = null; renderLayoutList(); }
+    if (bgDrag) {
+      const b = bgDrag;
+      bgDrag = null;
+      canvas.style.cursor = 'default';
+      if (b.moved) renderLayoutList();
+      else if (e.type === 'pointerup' && b.photo >= 0) select(b.photo);
+      return;
+    }
     if (!drag) return;
     const d = drag;
     drag = null;
@@ -3120,6 +3331,13 @@ function bindCanvas() {
   canvas.addEventListener('pointerup', end);
   canvas.addEventListener('pointercancel', end);
   canvas.addEventListener('wheel', e => {
+    if (bgSelected) {
+      e.preventDefault();
+      zoomBackdrop(state.bgZoom * Math.exp(-e.deltaY * 0.0015));
+      clearTimeout(relayoutTimer);
+      relayoutTimer = setTimeout(renderLayoutList, 200);
+      return;
+    }
     const [x, y] = local(e), i = hit(x, y);
     if (i < 0 || i !== state.selected || fitOf(state.photos[i]) !== 'fill') return;
     e.preventDefault();
@@ -3131,6 +3349,13 @@ function bindCanvas() {
   canvas.addEventListener('keydown', e => {
     const n = state.photos.length;
     if (!n) return;
+    if (bgSelected && e.key.startsWith('Arrow')) {
+      const dx = { ArrowLeft: -12, ArrowRight: 12 }[e.key] || 0, dy = { ArrowUp: -12, ArrowDown: 12 }[e.key] || 0;
+      moveBackdrop(state.bgX, state.bgY, dx, dy);
+      renderLayoutList();
+      e.preventDefault();
+      return;
+    }
     const p = state.photos[state.selected];
     if (e.key === 'Enter' || e.key === ' ') { select((state.selected + 1) % n); e.preventDefault(); }
     else if (p && e.key.startsWith('Arrow') && (e.shiftKey || e.altKey)) {
@@ -3223,7 +3448,7 @@ async function buildExport(W, H, type) {
   let behind = null;
   const b = state.backdrop;
   // reach for the original background when the on-screen copy would have to be enlarged
-  if (b && Math.max(W / b.preview.width, H / b.preview.height) > 1 && Math.max(b.w, b.h) > longEdge(b.preview)) {
+  if (b && Math.max(W / b.preview.width, H / b.preview.height) * state.bgZoom > 1 && Math.max(b.w, b.h) > longEdge(b.preview)) {
     try { behind = (await decodeFile(b.file)).image; } catch (e) { behind = null; }
   }
   drawBackground(ctx, W, H, behind || (b && b.preview));
@@ -3420,7 +3645,7 @@ function init() {
   $('photoFit').onchange = e => { const p = state.photos[state.selected]; if (p) { p.fit = e.target.value || null; renderPanel(); restyle(false); } };
   $('zoom').oninput = e => { const p = state.photos[state.selected]; if (p) { p.zoom = +e.target.value; drawStage(); } };
   $('zoom').onchange = () => renderLayoutList();
-  $('rotate').onclick = () => { const p = state.photos[state.selected]; if (p) { p.rot = (p.rot + 90) % 360; [p.flipX, p.flipY] = [p.flipY, p.flipX]; p.panX = p.panY = 0; photosChanged(); } };
+  $('rotate').onclick = $('rotateMany').onclick = rotateSelected;
   $('earlier').onclick = () => movePhoto(state.selected, state.selected - 1);
   $('later').onclick = () => movePhoto(state.selected, state.selected + 1);
   $('removeBtn').onclick = () => removePhoto(state.selected);
@@ -3430,7 +3655,7 @@ function init() {
   picker.onchange = () => { addFiles(Array.from(picker.files)); picker.value = ''; };
   $('clearBtn').onclick = () => {
     const btn = $('clearBtn');
-    if (btn.dataset.armed) { state.photos = []; state.selected = -1; state.backdrop = null; state.brightness = 100; delete btn.dataset.armed; btn.textContent = clearLabel(); notify([]); photosChanged(); return; }
+    if (btn.dataset.armed) { state.photos = []; state.selected = -1; state.backdrop = null; state.brightness = 100; resetBackdropPlace(); delete btn.dataset.armed; btn.textContent = clearLabel(); notify([]); photosChanged(); return; }
     btn.dataset.armed = '1';
     btn.textContent = isMobile() ? 'Tap again' : 'Click again to clear';
     setTimeout(() => { delete btn.dataset.armed; btn.textContent = clearLabel(); }, 3000);
@@ -3456,6 +3681,8 @@ function init() {
   backdropPicker.onchange = () => { if (backdropPicker.files[0]) addBackdrop(backdropPicker.files[0]); backdropPicker.value = ''; };
   $('backdropRemove').onclick = () => removeBackdrop();
   $('brightness').oninput = e => { state.brightness = +e.target.value; restyle(false); };
+  $('bgZoom').oninput = e => { state.bgZoom = +e.target.value; restyle(false); };
+  $('backdropThumb').onclick = selectBackdrop;
   $('useLetter').onclick = () => setSize(letterPlan(300).landscape ? 'letterL' : 'letter');
   $('resetFrame').onclick = () => resetFrames(state.selected);
   $('resetAll').onclick = () => resetFrames();
@@ -3490,6 +3717,47 @@ function init() {
   document.addEventListener('click', () => setTimeout(updateExportLabel, 0));
   updateExportLabel();
 }
+/* --- Sliders on small devices ---
+   An up or down swipe over a slider scrolls; only a sideways drag or a tap changes it. */
+const smallDevice = window.matchMedia('(max-width: 760px), (pointer: coarse) and (max-height: 700px)');
+function guardSlider(input) {
+  const area = document.createElement('slide-area');
+  input.before(area);
+  area.appendChild(input);
+  let touch = null;
+  const setAt = x => {
+    const r = input.getBoundingClientRect(), edge = 8; // half the thumb
+    let t = Math.max(0, Math.min(1, (x - r.left - edge) / (r.width - 2 * edge)));
+    if (input.dir === 'rtl') t = 1 - t;
+    const before = input.value;
+    input.value = +input.min + t * (input.max - input.min);
+    if (input.value !== before) { touch.changed = true; input.dispatchEvent(new Event('input', { bubbles: true })); }
+  };
+  const finish = () => {
+    if (touch && touch.changed) input.dispatchEvent(new Event('change', { bubbles: true }));
+    touch = null;
+  };
+  area.addEventListener('pointerdown', e => {
+    if (smallDevice.matches && e.isPrimary && !input.disabled) touch = { x: e.clientX, y: e.clientY, sliding: false, changed: false };
+  });
+  area.addEventListener('pointermove', e => {
+    if (!touch) return;
+    if (!touch.sliding) {
+      const dx = Math.abs(e.clientX - touch.x), dy = Math.abs(e.clientY - touch.y);
+      if (Math.max(dx, dy) < 8) return;
+      if (dy >= dx) { touch = null; return; } // a scroll, not an adjustment
+      touch.sliding = true;
+      area.setPointerCapture(e.pointerId);
+    }
+    setAt(e.clientX);
+  });
+  area.addEventListener('pointerup', e => {
+    if (touch && (touch.sliding || Math.hypot(e.clientX - touch.x, e.clientY - touch.y) < 8)) setAt(e.clientX);
+    finish();
+  });
+  area.addEventListener('pointercancel', finish);
+}
+
 /* ---------- Phone layout ----------
    The controls are the same elements as on desktop: they are moved into the bottom
    dock on a phone and put back where they came from on a wider screen. */
@@ -3717,7 +3985,7 @@ function setupMobile() {
     syncMobile();
     commit();
   };
-  for (const [key, label, values] of [['none', 'No borders', { spacing: 0, margin: 0, radius: 0 }], ['rotate', 'Reset borders', { spacing: 1.2, margin: 0, radius: 0 }]]) {
+  for (const [key, label, values] of [['none', 'No borders', { spacing: 0, margin: 0, radius: 0 }], ['rotate', 'Reset borders', DEFAULT_BORDERS]]) {
     const b = document.createElement('button');
     b.type = 'button';
     b.setAttribute('aria-label', label);
@@ -3768,6 +4036,7 @@ function setupMobile() {
 
 init();
 setupMobile();
+document.querySelectorAll('input[type=range]').forEach(guardSlider);
 
 </script>
 </body>
