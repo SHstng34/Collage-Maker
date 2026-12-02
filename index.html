@@ -1,15 +1,18 @@
 <!DOCTYPE html>
-<html lang="en" class=" idc0_343 tzdgizk"><head>
+<html lang="en"><head>
 <meta http-equiv="content-type" content="text/html; charset=UTF-8">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Collage Table</title>
-<link rel="stylesheet" href="aCollage%20Table_files/css2_eUES.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Alfa+Slab+One&family=Anton&family=Archivo:wdth,wght@62..125,100..900&family=Archivo+Black&family=Bangers&family=Bebas+Neue&family=Bungee&family=Caveat:wght@700&family=Dancing+Script:wght@700&family=Fredoka:wght@700&family=Lilita+One&family=Lobster&family=Montserrat:wght@900&family=Oswald:wght@700&family=Pacifico&family=Permanent+Marker&family=Playfair+Display:wght@900&family=Poppins:wght@800&family=Righteous&family=Russo+One&display=swap">
 <style>
   /* Neutral greys (equal R, G, B) so the surround never tints how photos look.
      The red is a contact-sheet grease pencil: it marks what you have picked. */
   :root {
-    --paper: #f5f5f5; --table: #cecece; --line: #dadada; --ink: #171717; --soft: #595959; --mark: #d3271a;
+    --paper: #ffffff; --stage: #ffffff; --line: #e0e0e0; --ink: #171717; --soft: #595959; --mark: #d3271a;
+    --on-ink: #ffffff; --ctl: #ffffff; --ctl-line: #bdbdbd; --seg: #ededed; --pop: #ffffff; --thumb: #ffffff; --ring: rgba(0,0,0,.12);
     color-scheme: light;
   }
   * { box-sizing: border-box; }
@@ -23,16 +26,16 @@
   header { position: relative; z-index: 10; }
   .exportwrap { margin-left: auto; position: relative; }
   #exportBtn { padding: 0 22px; }
-  #exportPanel { position: absolute; top: calc(100% + 8px); right: 0; width: 268px; max-width: calc(100vw - 24px); background: #fff; border: 1px solid #bdbdbd; border-radius: 8px; box-shadow: 0 10px 34px rgba(0,0,0,.24); padding: 14px; }
+  #exportPanel { position: absolute; top: calc(100% + 8px); right: 0; width: 268px; max-width: calc(100vw - 24px); background: var(--pop); border: 1px solid var(--ctl-line); border-radius: 8px; box-shadow: 0 10px 34px rgba(0,0,0,.24); padding: 14px; max-height: calc(100vh - 80px); max-height: calc(100dvh - 80px); overflow-y: auto; }
   #exportPanel .field select { width: 100%; }
   button.wide { width: 100%; }
   fieldset.seg { border: 0; padding: 0; margin: 0 0 11px; min-width: 0; }
   .seg legend { padding: 0; margin-bottom: 4px; font-weight: 550; }
-  .seg > div { display: flex; gap: 2px; padding: 2px; background: #e3e3e3; border-radius: 6px; }
+  .seg > div { display: flex; gap: 2px; padding: 2px; background: var(--seg); border-radius: 6px; }
   .seg label { flex: 1; position: relative; display: flex; }
   .seg input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
   .seg span { flex: 1; display: grid; place-items: center; min-height: 30px; padding: 0 4px; border-radius: 4px; font-weight: 550; font-size: 12px; text-align: center; }
-  .seg input:checked + span { background: var(--ink); color: #fff; }
+  .seg input:checked + span { background: var(--ink); color: var(--on-ink); }
   .seg input:focus-visible + span { outline: 2px solid var(--mark); outline-offset: 1px; }
   #backdropBox { margin: 0 0 11px; }
   .backdroprow { display: flex; gap: 8px; align-items: center; margin-bottom: 9px; }
@@ -41,16 +44,16 @@
   .field output { float: right; font-weight: 400; color: var(--soft); }
 
   button, select, input[type=number], input[type=text] { font: inherit; color: inherit; }
-  button, select, input[type=number], input[type=text] { height: 32px; border: 1px solid #bdbdbd; border-radius: 4px; background: #fff; padding: 0 11px; }
+  button, select, input[type=number], input[type=text] { height: 32px; border: 1px solid var(--ctl-line); border-radius: 4px; background: var(--ctl); padding: 0 11px; }
   button { cursor: pointer; font-weight: 550; }
   button:hover:not(:disabled) { border-color: var(--ink); }
   button:disabled, select:disabled { opacity: .42; cursor: default; }
-  button.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+  button.primary { background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
   :focus-visible { outline: 2px solid var(--mark); outline-offset: 2px; }
 
-  .switch { display: inline-flex; background: #e3e3e3; border-radius: 6px; padding: 2px; gap: 2px; }
+  .switch { display: inline-flex; background: var(--seg); border-radius: 6px; padding: 2px; gap: 2px; }
   .switch button { border: 0; background: transparent; height: 30px; }
-  .switch button[aria-pressed=true] { background: var(--ink); color: #fff; }
+  .switch button[aria-pressed=true] { background: var(--ink); color: var(--on-ink); }
 
   aside { overflow-y: auto; padding: 12px 14px 28px; min-height: 0; }
   .layouts { grid-area: layouts; border-right: 1px solid var(--line); }
@@ -59,38 +62,38 @@
   h3 { font-size: 12.5px; font-weight: 700; margin: 18px 0 6px; }
   .hint { color: var(--soft); margin: 0 0 8px; font-size: 12px; }
   .thumbs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
-  .thumb { height: 100px; padding: 6px; display: grid; place-items: center; background: var(--table); border: 0; position: relative; }
+  .thumb { height: 100px; padding: 6px; display: grid; place-items: center; background: var(--thumb); border: 1px solid var(--line); position: relative; }
   .thumb canvas { display: block; }
   .thumb[aria-pressed=true]::after { content: ""; position: absolute; inset: -2px -3px -3px -2px; border: 3px solid var(--mark); border-radius: 9px 6px 11px 7px; transform: rotate(-.7deg); pointer-events: none; }
 
-  main { grid-area: stage; position: relative; background: var(--table); min-height: 0; min-width: 0; }
+  main { grid-area: stage; position: relative; background: var(--stage); min-height: 0; min-width: 0; }
   #stage { position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden; }
-  #canvas { display: block; touch-action: none; box-shadow: 0 2px 22px rgba(0,0,0,.2); }
+  #canvas { display: block; touch-action: none; box-shadow: 0 0 0 1px var(--ring), 0 4px 24px rgba(0,0,0,.16); }
   #canvas.checker { background: repeating-conic-gradient(#fff 0 25%, #e6e6e6 0 50%) 0 0 / 18px 18px; }
   .empty #canvas { display: none; }
-  .drop { display: none; text-align: center; width: min(460px, calc(100% - 40px)); padding: 34px 26px; background: var(--paper); border-radius: 6px; }
+  .drop { display: none; text-align: center; width: min(460px, calc(100% - 40px)); padding: 34px 26px; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; }
   .empty .drop { display: block; }
-  .empty #tray, .empty .trayrow button, .empty .photoblock { display: none; }
+  .empty #tray, .empty .trayrow button, .empty .photoblock, .empty .textblock { display: none; }
   .empty .trayrow { border: 0; padding: 0; }
   .drop strong { display: block; font-size: 30px; line-height: 1.08; font-weight: 800; font-stretch: 118%; letter-spacing: -.015em; margin-bottom: 10px; }
   .drop p { margin: 0 auto 18px; color: var(--soft); max-width: 38ch; }
   .dropping main::after { content: "Drop to add"; position: absolute; inset: 12px; border: 3px dashed var(--mark); background: rgba(255,255,255,.8); display: grid; place-items: center; font-size: 22px; font-weight: 750; pointer-events: none; border-radius: 8px; }
 
-  #importing { position: absolute; inset: 0; z-index: 3; background: var(--table); display: grid; place-items: center; }
-  #importing strong { background: var(--paper); border-radius: 6px; padding: 22px 42px; font-size: 24px; font-weight: 800; font-stretch: 118%; }
+  #importing { position: absolute; inset: 0; z-index: 3; background: var(--stage); display: grid; place-items: center; }
+  #importing strong { background: var(--paper); box-shadow: 0 0 0 1px var(--line); border-radius: 6px; padding: 22px 42px; font-size: 24px; font-weight: 800; font-stretch: 118%; }
   /* keep the rest of the page still while photos are coming in */
   .busy #layoutList, .busy #tray { visibility: hidden; }
   .busy #undoBtn, .busy #redoBtn, .busy #shuffleBtn, .busy #clearBtn, .busy #exportBtn, .busy #backdropBox { opacity: .42; pointer-events: none; }
 
   .float { position: absolute; left: 12px; right: 12px; z-index: 2; }
-  #status { bottom: 12px; right: auto; max-width: calc(100% - 24px); background: var(--ink); color: #fff; padding: 7px 12px; border-radius: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  #toast { bottom: 12px; left: auto; max-width: calc(100% - 24px); background: var(--ink); color: #fff; padding: 7px 12px; border-radius: 4px; display: flex; gap: 12px; align-items: center; overflow-wrap: anywhere; }
+  #status { bottom: 12px; right: auto; max-width: calc(100% - 24px); background: var(--ink); color: var(--on-ink); padding: 7px 12px; border-radius: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #toast { bottom: 12px; left: auto; max-width: calc(100% - 24px); background: var(--ink); color: var(--on-ink); padding: 7px 12px; border-radius: 4px; display: flex; gap: 12px; align-items: center; overflow-wrap: anywhere; }
   #toast button { height: 26px; color: var(--ink); white-space: nowrap; }
 
   #sizes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
   .shape { height: 56px; padding: 4px 0 2px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; position: relative; border-color: var(--line); }
   .shape .art { height: 32px; display: grid; place-items: center; }
-  .shape i { display: block; background: var(--table); border: 1.5px solid #666; border-radius: 1px; }
+  .shape i { display: block; background: var(--stage); border: 1.5px solid #666; border-radius: 1px; }
   .shape i.open { background: transparent; border-style: dashed; }
   .shape small { font-size: 10.5px; line-height: 1.2; font-weight: 550; white-space: nowrap; }
   .shape[aria-pressed=true] { border-color: var(--mark); box-shadow: 0 0 0 2px var(--mark); }
@@ -125,7 +128,7 @@
   #delMany:hover { background: #b01f14; }
   #delMany:hover:not(:disabled) { border-color: #fff; }
   .busy #delMany { display: none; }
-  #notice { top: 12px; background: #fff; border-left: 4px solid var(--mark); padding: 10px 12px; display: flex; gap: 10px; align-items: start; box-shadow: 0 3px 14px rgba(0,0,0,.18); max-height: 40%; overflow: auto; }
+  #notice { top: 12px; background: var(--pop); color: var(--ink); border-left: 4px solid var(--mark); padding: 10px 12px; display: flex; gap: 10px; align-items: start; box-shadow: 0 3px 14px rgba(0,0,0,.18); max-height: 40%; overflow: auto; }
   #notice ul { margin: 0; padding-left: 16px; flex: 1; overflow-wrap: anywhere; }
 
   .trayrow { grid-area: tray; display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-top: 1px solid var(--line); min-width: 0; }
@@ -150,6 +153,7 @@
   .custom input { width: 100%; min-width: 0; }
   .swatches { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
   .swatch { width: 28px; height: 28px; padding: 0; border-radius: 50%; }
+  #sel.group [data-h], #sel.group .spin, #sel.group .turn { display: none; }
   .swatch[aria-pressed=true] { outline: 2px solid var(--mark); outline-offset: 1px; }
   input[type=color] { width: 34px; height: 30px; padding: 0; border: 0; background: none; cursor: pointer; }
   .block { border-top: 1px solid var(--line); margin-top: 16px; padding-top: 14px; }
@@ -158,7 +162,7 @@
   #photoName { overflow-wrap: anywhere; font-weight: 650; }
   #photoNote { color: var(--mark); font-size: 12px; margin: 0 0 8px; }
 
-  dialog { border: 0; border-radius: 8px; padding: 16px; max-width: min(760px, 92vw); }
+  dialog { border: 0; background: var(--pop); color: var(--ink); border-radius: 8px; padding: 16px; max-width: min(760px, 92vw); }
   dialog::backdrop { background: rgba(0,0,0,.6); }
   dialog img { display: block; max-width: 100%; max-height: 64vh; margin: 10px auto; }
 
@@ -174,58 +178,58 @@
   }
   /* ---------- Phone layout (body.mobile is set by script; desktop is untouched) ---------- */
   .mi, #mdock, #mhelp:not([open]) { display: none; }
-  body.mobile { --mark: #43b6d6; --bar: #26272b; --dock: #2d2e32; --tile: #404146; --dim: #9a9ba0; background: #222326; overflow: hidden; overscroll-behavior: none; -webkit-tap-highlight-color: transparent; }
+  body.mobile { --mark: #43b6d6; --bar: var(--paper); --dock: var(--paper); --tile: var(--seg); --dim: var(--soft); background: var(--paper); overflow: hidden; overscroll-behavior: none; -webkit-tap-highlight-color: transparent; }
   html:has(body.mobile), body.mobile { height: 100%; }
   body.mobile .app { display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
   body.mobile aside { display: none; }
 
-  body.mobile header { order: 0; flex: 0 0 auto; flex-wrap: nowrap; gap: 2px; padding: 8px 8px; border: 0; background: var(--bar); color: #fff; }
+  body.mobile header { order: 0; flex: 0 0 auto; flex-wrap: nowrap; gap: 2px; padding: 8px 8px; border: 0; border-bottom: 1px solid var(--line); background: var(--bar); color: var(--ink); }
   body.mobile h1, body.mobile header .dt { display: none; }
   body.mobile header .mi, body.mobile #mdock svg.mi { display: block; margin: 0 auto; flex: 0 0 auto; }
-  body.mobile header > button { height: 42px; min-width: 42px; padding: 0 8px; display: grid; place-items: center; background: transparent; border: 0; color: #fff; white-space: nowrap; }
+  body.mobile header > button { height: 42px; min-width: 42px; padding: 0 8px; display: grid; place-items: center; background: transparent; border: 0; color: var(--ink); white-space: nowrap; }
   body.mobile .exportwrap { color: var(--ink); }
   body.mobile #clearBtn { margin-left: auto; font-size: 12.5px; }
   body.mobile .exportwrap { margin-left: 6px; }
   body.mobile #exportBtn { height: 42px; padding: 0 18px; background: #55b4d2; border: 0; color: #fff; font-size: 15px; font-weight: 700; text-transform: uppercase; border-radius: 6px; }
 
-  body.mobile main { order: 1; flex: 1 1 0; height: auto; min-height: 0; background: #222326; }
-  body.mobile #canvas { box-shadow: none; }
-  body.mobile #importing { background: #222326; }
+  body.mobile main { order: 1; flex: 1 1 0; height: auto; min-height: 0; background: var(--stage); }
+  body.mobile #canvas { box-shadow: 0 0 0 1px var(--ring), 0 2px 12px rgba(0,0,0,.14); }
+  body.mobile #importing { background: var(--stage); }
 
-  body.mobile #mdock { display: flex; flex-direction: column; order: 2; flex: 0 0 auto; height: calc(234px + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom); background: var(--dock); color: #fff; min-width: 0; }
+  body.mobile #mdock { display: flex; flex-direction: column; order: 2; flex: 0 0 auto; height: calc(234px + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom); background: var(--dock); color: var(--ink); border-top: 1px solid var(--line); min-width: 0; }
   body.mobile #mdock.collapsed { height: calc(114px + env(safe-area-inset-bottom)); }
   body.mobile.empty #mdock { display: none; }
   body.mobile.busy #mdock { opacity: .42; pointer-events: none; }
   #mmain { display: flex; flex-direction: column; height: 100%; min-height: 0; }
   #mtabs { display: flex; flex: 0 0 52px; }
-  body.mobile #mdock #mtabs button { flex: 1; height: 52px; padding: 0; border: 0; border-radius: 0; background: transparent; color: var(--dim); font-size: 14px; position: relative; }
-  body.mobile #mdock #mtabs button[aria-selected=true] { color: #fff; }
+  body.mobile #mdock #mtabs button { flex: 1; height: 52px; padding: 0; border: 0; border-radius: 0; background: transparent; color: var(--dim); font-size: 13px; position: relative; }
+  body.mobile #mdock #mtabs button[aria-selected=true] { color: var(--ink); }
   #mtabs button[aria-selected=true]::after { content: ""; position: absolute; left: calc(50% - 14px); width: 28px; bottom: 6px; height: 3px; background: #55c1e0; }
   #mpanels { flex: 1; min-height: 0; min-width: 0; }
   #mdock.collapsed #mpanels { display: none; }
   .mpanel { height: 100%; overflow-y: auto; overflow-x: hidden; padding: 4px 0 8px; }
-  body.mobile #mdock button:not(.mkeep), body.mobile #mdock select, body.mobile #mdock input[type=number], body.mobile #mdock input[type=text] { background-color: var(--tile); border-color: transparent; color: #fff; }
+  body.mobile #mdock button:not(.mkeep), body.mobile #mdock select, body.mobile #mdock input[type=number], body.mobile #mdock input[type=text] { background-color: var(--tile); border-color: transparent; color: var(--ink); }
   body.mobile #mdock .hint { color: var(--dim); }
-  body.mobile #mdock input[type=range] { accent-color: #fff; height: 32px; }
+  body.mobile #mdock input[type=range] { accent-color: var(--ink); height: 32px; }
   body.mobile #mdock .field { margin: 0; }
 
   /* Ratio */
   body.mobile #mdock .mratio > span, body.mobile #mdock #sizeName { display: none; }
   body.mobile #mdock #sizes { display: flex; gap: 10px; overflow-x: auto; padding: 14px 14px 8px; }
   body.mobile #mdock .shape { flex: 0 0 62px; height: 92px; padding: 14px 0 8px; border: 0; border-radius: 8px; box-shadow: none; }
-  body.mobile #mdock .shape i { background: transparent; border: 2px solid #c9cacf; }
+  body.mobile #mdock .shape i { background: transparent; border: 2px solid var(--soft); }
   body.mobile #mdock .shape i.open { border-style: dashed; }
-  body.mobile #mdock .shape[aria-pressed=true] { background: #f2f2f2; color: #171717; }
-  body.mobile #mdock .shape[aria-pressed=true] i { background: transparent; border-color: #171717; }
+  body.mobile #mdock .shape[aria-pressed=true] { background: var(--ink); color: var(--on-ink); }
+  body.mobile #mdock .shape[aria-pressed=true] i { background: transparent; border-color: var(--on-ink); }
   body.mobile #mdock .custom { margin: 4px 14px; }
 
   /* Layout */
   #mpanels [data-panel=layout] { display: flex; flex-direction: column; gap: 6px; overflow: hidden; padding-top: 0; }
   .mrow { display: flex; gap: 6px; align-items: center; padding: 0 12px; flex: 0 0 auto; overflow-x: auto; }
   .mrow .switch, .mrow button { flex: 0 0 auto; white-space: nowrap; font-size: 12px; }
-  body.mobile #mdock .switch { background: #1f2023; }
+  body.mobile #mdock .switch { background: var(--seg); }
   body.mobile #mdock .switch button { background: transparent; height: 28px; }
-  body.mobile #mdock .switch button[aria-pressed=true] { background: #f2f2f2; color: #171717; }
+  body.mobile #mdock .switch button[aria-pressed=true] { background: var(--ink); color: var(--on-ink); }
   body.mobile #mdock .mrow > button { height: 32px; }
   body.mobile #mdock .mrow .field > span { display: none; }
   body.mobile #mdock .mrow .field input { width: 120px; flex: 0 0 auto; }
@@ -248,7 +252,7 @@
   body.mobile .mrange > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   body.mobile .mrange > .mi { display: block; flex: 0 0 auto; }
   body.mobile .mrange input { flex: 1; min-width: 0; }
-  body.mobile #mdock .mrange output { float: none; width: 28px; text-align: center; color: #fff; font-weight: 700; font-size: 14px; }
+  body.mobile #mdock .mrange output { float: none; width: 28px; text-align: center; color: var(--ink); font-weight: 700; font-size: 14px; }
   .mside { display: flex; flex-direction: column; justify-content: center; gap: 10px; }
   body.mobile #mdock .mside button { width: 46px; height: 46px; padding: 0; background: transparent; display: grid; place-items: center; }
 
@@ -276,7 +280,7 @@
 
   /* Menu for the selected photo */
   #mphoto { height: 100%; display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 0 10px; min-width: 0; }
-  #mcaption { margin: 0; text-align: center; font-size: 12px; line-height: 1.3; color: #c4c5ca; max-height: 32px; overflow: hidden; overflow-wrap: anywhere; }
+  #mcaption { margin: 0; text-align: center; font-size: 12px; line-height: 1.3; color: var(--soft); max-height: 32px; overflow: hidden; overflow-wrap: anywhere; }
   .mbar { display: flex; align-items: center; background: #f6f6f6; color: #2b2b2e; border-radius: 12px; height: 76px; flex: 0 0 auto; overflow: hidden; }
   body.mobile #mdock .mbar button { border: 0; background: transparent; color: #2b2b2e; border-radius: 8px; }
   body.mobile #mdock .mbar #mclose { flex: 0 0 52px; height: 52px; padding: 0; display: grid; place-items: center; border-right: 1px solid #c6c6c9; border-radius: 0; }
@@ -324,6 +328,31 @@
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   body.mobile #keyHint { display: none; }
   .drop strong { margin-bottom: 18px; }
+
+  /* ---------- Added: workspace colours, text, stretch, export ---------- */
+  textarea { font: inherit; color: inherit; width: 100%; min-height: 56px; padding: 6px 9px; border: 1px solid var(--ctl-line); border-radius: 4px; background: var(--ctl); resize: vertical; }
+  .tog[aria-pressed=true] { background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
+  .pair input[type=color] { flex: 0 0 34px; }
+  .thumb canvas { box-shadow: 0 0 0 1px var(--ring); }
+  .tsw, .wsw { width: 28px; height: 28px; padding: 0; border-radius: 50%; }
+  .tsw[aria-pressed=true], .wsw[aria-pressed=true] { outline: 2px solid var(--mark); outline-offset: 1px; }
+  #textPanel { margin-top: 10px; }
+  #wsBlock .hint { margin-bottom: 8px; }
+  #exportPanel { color: var(--ink); }
+  #exportPanel .hint { margin-bottom: 10px; }
+
+  /* the phone dock follows the workspace colour too */
+  body.mobile #mdock .tog[aria-pressed=true] { background: var(--ink); color: var(--on-ink); }
+  body.mobile #mdock textarea { background-color: var(--tile); border-color: transparent; color: var(--ink); }
+  body.mobile #mdock button.tsw, body.mobile #mdock button.wsw { width: 36px; height: 36px; border: 1px solid var(--ctl-line); }
+  body.mobile #mdock input[type=color] { width: 40px; height: 36px; }
+  body.mobile #textBlock { border: 0; margin: 0; padding: 4px 14px 12px; }
+  body.mobile #textBlock > h2 { display: none; }
+  body.mobile #textBlock .field { margin: 0 0 8px; }
+  body.mobile #textBlock .field > span { font-size: 12px; color: var(--dim); }
+  body.mobile #wsBlock { border: 0; margin: 6px 0 0; padding: 0; }
+  body.mobile #wsBlock h2 { font-size: 12px; font-weight: 600; color: var(--dim); }
+  body.mobile #mdock .mbar { box-shadow: 0 0 0 1px var(--line); }
 </style>
 </head>
 <body class="">
@@ -332,11 +361,11 @@
     <h1>Collage Table</h1>
     <button type="button" class="primary" data-add="" aria-label="Add photos"><svg class="mi" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg><span class="dt">Add photos</span></button>
     <div class="switch" role="group" aria-label="How photos sit in their frames">
-      <button type="button" id="fillBtn" aria-pressed="true" title="Photos fill their frames; edges may be cropped">Fill frames</button>
-      <button type="button" id="fitBtn" aria-pressed="false" title="Every photo is shown in full; nothing is cut off">Fit whole photos</button>
+      <button type="button" id="fillBtn" aria-pressed="true">Fill frames</button>
+      <button type="button" id="fitBtn" aria-pressed="false">Fit whole photos</button>
     </div>
-    <button type="button" id="undoBtn" title="Undo (Ctrl or ⌘ + Z)" aria-label="Undo"><svg class="mi" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7 4 12l5 5M4 12h10a6 6 0 0 1 6 6"></path></svg><span class="dt">Undo</span></button>
-    <button type="button" id="redoBtn" title="Redo (Ctrl or ⌘ + Shift + Z)" disabled="disabled" aria-label="Redo"><svg class="mi" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 7l5 5-5 5M20 12H10a6 6 0 0 0-6 6"></path></svg><span class="dt">Redo</span></button><button type="button" id="shuffleBtn" title="Reorder photos and make new mosaics">Shuffle</button>
+    <button type="button" id="undoBtn" aria-label="Undo"><svg class="mi" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7 4 12l5 5M4 12h10a6 6 0 0 1 6 6"></path></svg><span class="dt">Undo</span></button>
+    <button type="button" id="redoBtn" disabled="disabled" aria-label="Redo"><svg class="mi" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 7l5 5-5 5M20 12H10a6 6 0 0 0-6 6"></path></svg><span class="dt">Redo</span></button><button type="button" id="shuffleBtn">Shuffle</button>
     <button type="button" id="clearBtn">Clear all</button>
     <div class="exportwrap">
       <button type="button" class="primary" id="exportBtn" aria-expanded="false" aria-controls="exportPanel">Export</button>
@@ -364,6 +393,15 @@
             <label><input type="radio" name="dpi" value="600"><span>600 DPI high</span></label>
           </div>
         </fieldset>
+        <fieldset class="seg" id="pageField" hidden>
+          <legend>Page</legend>
+          <div>
+            <label><input type="radio" name="page" value="auto" checked><span>Auto</span></label>
+            <label><input type="radio" name="page" value="portrait"><span>Vertical</span></label>
+            <label><input type="radio" name="page" value="landscape"><span>Horizontal</span></label>
+          </div>
+        </fieldset>
+        <label class="field" id="compressField"><span>Compression <output id="compressOut">None</output></span><input type="range" id="compress" min="0" max="100" step="1" value="0"></label>
         <p class="hint" id="exportDims">3600 × 3600 px</p>
         <div class="pair"><button type="button" id="useLetter" hidden="">Use Letter shape</button></div>
         <button type="button" class="primary wide" id="saveBtn">Export JPG</button>
@@ -373,8 +411,6 @@
 
   <aside class="layouts" aria-label="Layouts">
     <h2>Layouts</h2>
-    <p class="hint" id="layoutCount"></p>
-    <p class="hint" id="keyHint" hidden="">Use the arrow keys ← → ↑ ↓ to move from collage to collage</p>
     <div id="layoutList"></div>
   </aside>
 
@@ -384,12 +420,12 @@
       <div id="sel" hidden="">
         <span data-h="nw"></span><span data-h="n"></span><span data-h="ne"></span><span data-h="e"></span>
         <span data-h="se"></span><span data-h="s"></span><span data-h="sw"></span><span data-h="w"></span>
-        <button type="button" class="spin" aria-label="Tilt this photo" title="Drag to tilt. Shift snaps to 15°. Double-click to straighten."><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.600-3.700M12 1v3.600H8.400" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <button type="button" class="grip" aria-label="Move frame" title="Drag to move this frame">
+        <button type="button" class="spin" aria-label="Tilt this photo"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.600-3.700M12 1v3.600H8.400" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="button" class="grip" aria-label="Move frame">
           <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M8 1v14M1 8h14M8 1 6 3M8 1l2 2M8 15l-2-2M8 15l2-2M1 8l2-2M1 8l2 2M15 8l-2-2M15 8l-2 2" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>
         </button>
-        <button type="button" class="turn" aria-label="Rotate this photo clockwise" title="Rotate clockwise (R)">↻</button>
-        <button type="button" class="del" aria-label="Remove this photo" title="Remove this photo">×</button>
+        <button type="button" class="turn" aria-label="Rotate this photo clockwise">↻</button>
+        <button type="button" class="del" aria-label="Remove this photo">×</button>
       </div>
       <div class="drop">
         <strong>Drop your photos here</strong>
@@ -415,6 +451,7 @@
         <div class="mpanel" data-panel="border" hidden=""><div class="msliders"></div><div class="mside"></div></div>
         <div class="mpanel" data-panel="bg" hidden=""></div>
         <div class="mpanel" data-panel="photos" hidden=""></div>
+        <div class="mpanel" data-panel="text" hidden=""></div>
       </div>
     </div>
     <div id="mphoto" hidden="">
@@ -457,7 +494,6 @@
         </div>
         <label class="field"><span>Background brightness <output id="brightnessValue">100%</output></span><input type="range" id="brightness" min="20" max="180" step="1" value="100"></label>
         <label class="field"><span>Background zoom <output id="bgZoomValue">100%</output></span><input type="range" id="bgZoom" min="1" max="3" step="0.01" value="1"></label>
-        <p class="hint" id="backdropHint"></p>
       </div>
     </div>
     <label class="field"><span>Spare space around whole photos</span>
@@ -467,14 +503,9 @@
 
     <div class="block photoblock">
       <h2>Photo</h2>
-      <p class="hint" id="photoHint">Click a photo to adjust it. Drag 
-a corner handle to resize its frame in the photo’s proportions, drag the round arrow circle to tilt it, or drag the photo onto another 
-to swap them. Ctrl or ⌘-click selects several. R rotates clockwise; 
-Delete removes.</p>
       <div id="multiPanel" hidden="">
         <p><strong id="multiCount">0 photos selected</strong></p>
-        <div class="pair"><button type="button" id="rotateMany" title="Rotate clockwise (R)">Rotate (R)</button><button type="button" id="removeMany">Remove</button><button type="button" id="clearSelection">Deselect</button></div>
-        <p class="hint">Ctrl or ⌘-click to add or take away photos. R rotates them; the Delete key removes them.</p>
+        <div class="pair"><button type="button" id="rotateMany">Rotate</button><button type="button" id="removeMany">Remove</button><button type="button" id="clearSelection">Deselect</button></div>
       </div>
       <div id="photoPanel" hidden="">
         <div id="photoName"></div>
@@ -484,11 +515,27 @@ Delete removes.</p>
           <select id="photoFit"><option value="" selected="selected">Same as collage</option><option value="fill">Fill its frame</option><option value="fit">Show whole photo</option></select>
         </label>
         <label class="field"><span>Zoom</span><input type="range" id="zoom" min="1" max="4" step="0.01" value="1"></label>
-        <p class="hint" id="zoomHint"></p>
         <div class="pair"><button type="button" id="earlier">Move earlier</button><button type="button" id="later">Move later</button></div>
-        <div class="pair"><button type="button" id="rotate" title="Rotate clockwise (R)">Rotate (R)</button><button type="button" id="removeBtn">Remove</button></div>
+        <div class="pair"><button type="button" id="rotate">Rotate</button><button type="button" id="removeBtn">Remove</button></div>
         <div class="pair"><button type="button" id="resetFrame" disabled="disabled">Reset frame</button></div>
-        <p class="hint">Resizing changes only this frame, always in the photo’s proportions.</p>
+        <div class="pair"><button type="button" class="tog" id="stretchBtn" aria-pressed="false">Stretch freely</button></div>
+      </div>
+    </div>
+
+    <div class="block textblock" id="textBlock">
+      <h2>Text</h2>
+      <div class="pair"><button type="button" class="primary" id="addText">+ Add text</button></div>
+      <div id="textPanel" hidden>
+        <label class="field"><span>Text</span><textarea id="textInput" rows="2" maxlength="300" spellcheck="false"></textarea></label>
+        <label class="field"><span>Font</span><select id="textFont"></select></label>
+        <div class="field"><span>Color</span>
+          <div class="swatches"><span id="textSwatches" style="display:contents"></span><input type="color" id="textColor" value="#ffffff" aria-label="Custom text color"></div>
+        </div>
+        <label class="field"><span>Size <output id="textSizeOut"></output></span><input type="range" id="textSize" min="2" max="60" step="0.5" value="14"></label>
+        <label class="field"><span>Tilt <output id="textRotOut"></output></span><input type="range" id="textRot" min="-180" max="180" step="1" value="0"></label>
+        <div class="pair"><button type="button" class="tog" id="textOutline" aria-pressed="false">Outline</button><input type="color" id="textOutlineColor" value="#000000" aria-label="Outline color"></div>
+        <div class="pair"><button type="button" class="tog" id="textShadow" aria-pressed="true">Shadow</button><button type="button" class="tog" id="textCaps" aria-pressed="false">ALL CAPS</button></div>
+        <div class="pair"><button type="button" id="textDup">Duplicate</button><button type="button" id="textDel">Remove</button></div>
       </div>
     </div>
 
@@ -504,6 +551,15 @@ Delete removes.</p>
         <input type="number" id="customH" min="1" step="any" value="3" aria-label="Custom height">
       </div>
     </div>
+    <div class="block" id="wsBlock">
+      <h2>Workspace</h2>
+      <div class="swatches">
+        <button type="button" class="wsw" data-ws="#ffffff" style="background:#ffffff" aria-label="White" title="White" aria-pressed="true"></button>
+        <button type="button" class="wsw" data-ws="#2d2d2f" style="background:#2d2d2f" aria-label="Dark gray" title="Dark gray" aria-pressed="false"></button>
+        <button type="button" class="wsw" data-ws="#0e0e0f" style="background:#0e0e0f" aria-label="Near black" title="Near black" aria-pressed="false"></button>
+        <input type="color" id="wsColor" value="#ffffff" aria-label="Custom workspace color">
+      </div>
+    </div>
   </aside>
 </div>
 
@@ -513,25 +569,11 @@ Delete removes.</p>
 
 <input type="file" id="replacePicker" hidden="" accept="image/*,.psd,.psb,.heic,.heif,.hif,.tif,.tiff,.cr2,.cr3,.nef,.nrw,.arw,.srf,.sr2,.dng,.orf,.rw2,.raf,.pef,.srw,.3fr,.iiq,.rwl">
 
-<dialog id="mhelp">
-  <strong>How to edit</strong>
-  <ul>
-    <li>Tap a photo to open its menu.</li>
-    <li>Drag a photo to choose which part shows.</li>
-    <li>Pinch to zoom the selected photo.</li>
-    <li>Drag a photo onto another to swap them.</li>
-    <li>Tap the background photo, then drag to move it or pinch to zoom it.</li>
-    <li>Drag the blue handles to resize a frame, or the round arrows button to move it.</li>
-    <li>Drag the circle at the corner to tilt a photo.</li>
-  </ul>
-  <button type="button" id="mhelpClose">Close</button>
-</dialog>
 
 <canvas id="ghost" aria-hidden="true" hidden=""></canvas>
 
 <dialog id="result">
   <strong>Your collage is ready</strong>
-  <div class="hint">This view can’t download directly. Right-click or press and hold the image to save it.</div>
   <img id="resultImg" alt="Finished collage">
   <button type="button" id="closeResult">Close</button>
 </dialog>
@@ -1351,6 +1393,41 @@ const radial = (fn, n = 120) => outline(Array.from({ length: n }, (_, i) => {
   const t = i / n * Math.PI * 2 - Math.PI / 2, r = fn(t, i);
   return [r * Math.cos(t), r * Math.sin(t)];
 }));
+// points along a quadratic curve, not including the start point
+const quadPts = (a, b, c, n = 14) => Array.from({ length: n }, (_, i) => {
+  const t = (i + 1) / n, u = 1 - t;
+  return [u * u * a[0] + 2 * u * t * b[0] + t * t * c[0], u * u * a[1] + 2 * u * t * b[1] + t * t * c[1]];
+});
+const spinPts = (pts, deg) => {
+  const a = deg * Math.PI / 180;
+  return pts.map(([x, y]) => [x * Math.cos(a) - y * Math.sin(a), x * Math.sin(a) + y * Math.cos(a)]);
+};
+// a crescent: a circle with a bite taken out of one side
+function crescentPts() {
+  const d = 0.45, r2 = 0.8, x = (1 - r2 * r2 + d * d) / (2 * d), y = Math.sqrt(1 - x * x);
+  const a0 = Math.atan2(y, x), pts = [];
+  for (let k = 0; k <= 48; k++) { const a = a0 + (2 * Math.PI - 2 * a0) * k / 48; pts.push([Math.cos(a), Math.sin(a)]); }
+  const b0 = Math.atan2(-y, x - d), b1 = Math.atan2(y, x - d);
+  for (let k = 1; k < 48; k++) { const a = b0 + (b1 - 2 * Math.PI - b0) * k / 48; pts.push([d + r2 * Math.cos(a), r2 * Math.sin(a)]); }
+  return pts;
+}
+// a rounded speech bubble with a small tail
+function speechPts() {
+  const w = 1.5, h = 1, r = 0.22, p = [];
+  const arc = (cx, cy, a0) => { for (let k = 0; k <= 8; k++) { const a = a0 + k / 8 * Math.PI / 2; p.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]); } };
+  arc(w - r, r, -Math.PI / 2);
+  arc(w - r, h - r, 0);
+  p.push([0.95, h], [0.45, h + 0.36], [0.62, h]);
+  arc(r, h - r, Math.PI / 2);
+  arc(r, r, Math.PI);
+  return p;
+}
+// a pointed leaf: two arcs meeting at both ends, tipped over
+function leafPts() {
+  const c = 0.35, R = Math.hypot(c, 0.5), a1 = Math.asin(0.5 / R), right = [];
+  for (let k = 0; k <= 24; k++) { const a = -a1 + 2 * a1 * k / 24; right.push([0.5 - c + R * Math.cos(a), 0.5 + R * Math.sin(a)]); }
+  return spinPts([...right, ...right.slice().reverse().map(([x, y]) => [1 - x, y])], 35);
+}
 const OUTLINES = {
   heart: outline(Array.from({ length: 90 }, (_, i) => {
     const t = i / 90 * Math.PI * 2;
@@ -1367,7 +1444,24 @@ const OUTLINES = {
     return [0.5 + 0.5 * Math.cos(t), 0.5 + 0.5 * Math.sin(t)];
   }), [1, 1.45]]),
   flower: radial(t => 0.62 + 0.38 * Math.sqrt(Math.abs(Math.cos(2.5 * (t + Math.PI / 2))))),
-  cloud: (() => { const c = radial(t => 0.86 + 0.14 * Math.abs(Math.sin(4.5 * t))); return { pts: c.pts, aspect: 1.45 }; })()
+  cloud: (() => { const c = radial(t => 0.86 + 0.14 * Math.abs(Math.sin(4.5 * t))); return { pts: c.pts, aspect: 1.45 }; })(),
+  pentagon: radial(() => 1, 5),
+  octagon: outline(Array.from({ length: 8 }, (_, i) => { const t = (i + 0.5) / 8 * Math.PI * 2; return [Math.cos(t), Math.sin(t)]; })),
+  cross: outline([[1, 0], [2, 0], [2, 1], [3, 1], [3, 2], [2, 2], [2, 3], [1, 3], [1, 2], [0, 2], [0, 1], [1, 1]]),
+  moon: outline(crescentPts()),
+  drop: outline(Array.from({ length: 80 }, (_, i) => { const t = i / 80 * Math.PI * 2; return [Math.sin(t) * Math.sin(t / 2), -Math.cos(t)]; })),
+  shield: outline([[0, 0], [1, 0], [1, 0.5], ...quadPts([1, 0.5], [1, 0.95], [0.5, 1.2]), ...quadPts([0.5, 1.2], [0, 0.95], [0, 0.5])]),
+  bolt: outline([[0.55, 0], [0, 0.58], [0.4, 0.58], [0.28, 1], [1, 0.38], [0.58, 0.38], [0.85, 0]]),
+  house: outline([[0.5, 0], [1, 0.45], [0.88, 0.45], [0.88, 1], [0.12, 1], [0.12, 0.45], [0, 0.45]]),
+  speech: outline(speechPts()),
+  leaf: outline(leafPts()),
+  arrow: outline([[0, 0.3], [0.55, 0.3], [0.55, 0], [1, 0.5], [0.55, 1], [0.55, 0.7], [0, 0.7]]),
+  chevron: outline([[0, 0], [0.6, 0], [1, 0.5], [0.6, 1], [0, 1], [0.4, 0.5]]),
+  sparkle: radial((t, i) => (i % 2 ? 0.2 : 1), 8),
+  burst: radial((t, i) => (i % 2 ? 0.78 : 1), 24),
+  gear: radial((t, i) => (Math.floor(i / 2) % 2 ? 0.8 : 1), 40),
+  blob: radial(t => 0.82 + 0.1 * Math.sin(3 * t + 0.6) + 0.06 * Math.sin(5 * t + 1.7)),
+  squircle: outline(Array.from({ length: 72 }, (_, i) => { const t = i / 72 * Math.PI * 2, c = Math.cos(t), s2 = Math.sin(t); return [Math.sign(c) * Math.sqrt(Math.abs(c)), Math.sign(s2) * Math.sqrt(Math.abs(s2))]; }))
 };
 // largest copy of an outline inside a box, centred
 function placed(shape, x, y, w, h) {
@@ -1517,6 +1611,17 @@ function triangles(n) {
     return out;
   };
 }
+// pie slices from the centre whose dividing lines curl as they go out
+function pinwheel(n, twist) {
+  return (a, W, H, g) => {
+    const b = bleed(W, H, g), cx = W / 2, cy = H / 2, R = Math.hypot(b.w, b.h) / 2 * 1.5;
+    const ang = (i, s) => -Math.PI / 2 + Math.PI * 2 * i / n + twist * s;
+    const edge = i => Array.from({ length: 25 }, (_, k) => { const s = k / 24, t = ang(i, s); return [cx + R * s * Math.cos(t), cy + R * s * Math.sin(t)]; });
+    // an arc closes the far end of each slice, so the corners of the canvas are never cut
+    const rim = i => Array.from({ length: 11 }, (_, k) => { const t = ang(i, 1) + (ang(i + 1, 1) - ang(i, 1)) * (k + 1) / 12; return [cx + R * Math.cos(t), cy + R * Math.sin(t)]; });
+    return Array.from({ length: n }, (_, i) => polyFrame(clipRect([...edge(i), ...rim(i), ...edge(i + 1).reverse()], b.x, b.y, b.w, b.h), { edge: true }));
+  };
+}
 function cutLayouts(n, seed) {
   const list = [];
   const add = (id, name, frames) => list.push({ id: 'cut-' + id, name, group: 'cuts', frames, crops: true });
@@ -1543,6 +1648,12 @@ function cutLayouts(n, seed) {
     add('swoop', 'Swoop', strips(n, false, swoop, true));
     add('zig-v', 'Zigzag down', strips(n, true, zig, true, 80));
     add('zig-h', 'Zigzag across', strips(n, false, zig, true, 80));
+    const scallop = t => 0.15 * Math.abs(Math.sin(t * Math.PI * 3.5));
+    const chevron = t => 0.8 * (0.5 - Math.abs(t - 0.5));
+    add('scallop-h', 'Scalloped bands', strips(n, false, scallop, true, 120));
+    add('scallop-v', 'Scalloped columns', strips(n, true, scallop, true, 120));
+    add('chevron-h', 'Chevron bands', strips(n, false, chevron, true));
+    add('chevron-v', 'Chevron columns', strips(n, true, chevron, true));
     add('torn-h', 'Torn paper across', strips(n, false, torn, paper, 90));
     add('torn-v', 'Torn paper down', strips(n, true, torn, paper, 90));
     add('arcs', 'Corner arcs', nested(n, (k, b) => {
@@ -1555,6 +1666,10 @@ function cutLayouts(n, seed) {
     if (n >= 3) add('fan', 'Corner fan', rays(n, true));
   }
   if (n >= 3 && n <= 18) add('burst', 'Sunburst', rays(n, false));
+  if (n >= 3 && n <= 14) {
+    add('pinwheel', 'Pinwheel', pinwheel(n, 1.15));
+    add('pinwheel-2', 'Pinwheel, other way', pinwheel(n, -1.15));
+  }
   if (n >= 3) {
     add('pebbles', 'Stained glass', pebbles(n, seed));
     add('pebbles-2', 'Stained glass 2', pebbles(n, seed + 7));
@@ -1574,7 +1689,8 @@ function cutLayouts(n, seed) {
 
 /* --- Shaped windows: every photo gets its own shape --- */
 function windowGrid(n, key, rotateAlternate) {
-  const shape = OUTLINES[key];
+  const kinds = [].concat(key).map(k => OUTLINES[k]); // one shape, or a list that takes turns
+  const shape = { aspect: sum(kinds.map(k => k.aspect)) / kinds.length };
   return (a, W, H, g) => {
     // pick the column count that makes the shapes biggest
     let cols = 1, best = 0;
@@ -1588,7 +1704,7 @@ function windowGrid(n, key, rotateAlternate) {
       const x = (W - inRow * cw) / 2 + (i - r * cols) * cw;
       // a pair is staggered rather than set side by side
       const lift = n === 2 && rotateAlternate ? (i ? 0.1 : -0.1) * ch : 0;
-      return polyFrame(placed(shape, x + g / 2, r * ch + g / 2 + lift, cw - g, ch - g), { keep: true });
+      return polyFrame(placed(kinds[i % kinds.length], x + g / 2, r * ch + g / 2 + lift, cw - g, ch - g), { keep: true });
     });
   };
 }
@@ -1688,10 +1804,21 @@ function windowLayouts(n, seed) {
   add('flowers', 'Flowers', windowGrid(n, 'flower', true));
   add('diamonds', 'Diamonds', windowGrid(n, 'diamond', true));
   add('clouds', 'Clouds', windowGrid(n, 'cloud', true));
+  [['octagon', 'Octagons'], ['pentagon', 'Pentagons'], ['cross', 'Crosses'], ['moon', 'Crescents'], ['drop', 'Drops'], ['shield', 'Shields'],
+   ['bolt', 'Lightning bolts'], ['house', 'Houses'], ['speech', 'Speech bubbles'], ['leaf', 'Leaves'], ['arrow', 'Arrows'], ['chevron', 'Chevrons'],
+   ['sparkle', 'Sparkles'], ['burst', 'Seals'], ['gear', 'Gears'], ['blob', 'Blobs'], ['squircle', 'Squircles']]
+    .forEach(([key, name]) => add('x-' + key, name, windowGrid(n, key, true)));
+  if (n >= 3) {
+    add('mix-fun', 'Mixed shapes', windowGrid(n, ['heart', 'star', 'circle', 'diamond', 'flower', 'cloud', 'drop', 'hexagon'], false));
+    add('mix-geo', 'Geometric mix', windowGrid(n, ['circle', 'hexagon', 'diamond', 'octagon', 'pentagon', 'squircle', 'triangle'], false));
+    add('mix-play', 'Playful mix', windowGrid(n, ['star', 'moon', 'heart', 'bolt', 'cloud', 'sparkle', 'leaf'], false));
+  }
   if (n >= 2 && n <= 6) {
     add('linked-hearts', 'Linked hearts', linked(n, 'heart'));
     add('linked-circles', 'Linked circles', linked(n, 'circle'));
     add('linked-hex', 'Linked hexagons', linked(n, 'hexagon'));
+    add('linked-diamond', 'Linked diamonds', linked(n, 'diamond'));
+    add('linked-octagon', 'Linked octagons', linked(n, 'octagon'));
   }
   if (n >= 4 && n <= 13) add('daisy', 'Daisy', daisy(n));
   if (n >= 2 && n <= 7) {
@@ -1782,7 +1909,7 @@ function wordLayout(id, name, n, text) {
   };
 }
 function silhouetteLayouts(n, getWord) {
-  const names = { heart: 'Big heart', circle: 'Big circle', hexagon: 'Big hexagon', star: 'Big star', diamond: 'Big diamond', triangle: 'Big triangle', cloud: 'Big cloud', arch: 'Big arch', flower: 'Big flower' };
+  const names = { heart: 'Big heart', circle: 'Big circle', hexagon: 'Big hexagon', star: 'Big star', diamond: 'Big diamond', triangle: 'Big triangle', cloud: 'Big cloud', arch: 'Big arch', flower: 'Big flower', pentagon: 'Big pentagon', octagon: 'Big octagon', cross: 'Big cross', moon: 'Big crescent', drop: 'Big drop', shield: 'Big shield', bolt: 'Big lightning bolt', house: 'Big house', speech: 'Big speech bubble', leaf: 'Big leaf', arrow: 'Big arrow', sparkle: 'Big sparkle', burst: 'Big seal', gear: 'Big gear', blob: 'Big blob', squircle: 'Big squircle' };
   const list = Object.entries(names).map(([key, name]) => ({ id: 'sil-' + key, name, group: 'silhouette', frames: silhouette(n, key), crops: true }));
   if (n <= 60) {
     const year = String(new Date().getFullYear());
@@ -1995,7 +2122,7 @@ const SIZES = {
   custom: { r: null, short: 'Custom', label: 'Custom shape' }
 };
 const GROUPS = [
-  ['matched', 'Matched to your photos', 'Frames take each photo’s shape, so nothing is cropped.'],
+  ['matched', 'Matched to your photos'],
   ['grid', 'Grids'],
   ['feature', 'One or two large'],
   ['mosaic', 'Mosaics'],
@@ -2017,6 +2144,7 @@ const state = {
   seed: 1, word: '2027',
   backdrop: null, brightness: 100, // optional background photo
   bgZoom: 1, bgX: 0, bgY: 0, // how it has been zoomed and moved
+  texts: [], // text layers drawn over the collage
   adjust: {}, top: 0 // frames the user has resized or moved, per layout
 };
 let frames = [], view = { w: 0, h: 0 }, layoutKey = '', setKey = '', nextId = 1, drag = null;
@@ -2062,15 +2190,15 @@ function computeFrames(layout, W, H) {
   return list.map((f, i) => {
     const base = { ...f, x: f.x + m, y: f.y + m }, a = adjusted[i];
     if (!a) return base;
-    const n = { ...base, x: a.x * W, y: a.y * H, w: a.w * W, h: a.h * H, z: a.z, rot: a.rot ?? base.rot };
+    const n = { ...base, x: a.x * W, y: a.y * H, w: a.w * W, h: a.h * H, z: a.z, rot: a.rot ?? base.rot, free: !!a.free };
     if (Array.isArray(f.shape)) n.shape = f.shape.map(([px, py]) => [px * n.w / f.w, py * n.h / f.h]);
-    if (f.shape === 'circle') n.w = n.h = Math.min(n.w, n.h);
-    else if (f.keep) { // hearts, hexagons and the like never stretch
+    if (f.shape === 'circle') { if (a.free) n.shape = ovalPts(n.w / 2, n.h / 2, n.w / 2, n.h / 2, 72); else n.w = n.h = Math.min(n.w, n.h); }
+    else if (f.keep && !a.free) { // hearts, hexagons and the like never stretch
       const k = Math.min(n.w / f.w, n.h / f.h);
       n.w = f.w * k; n.h = f.h * k;
       n.shape = f.shape.map(([px, py]) => [px * k, py * k]);
     }
-    else if (!f.shape && (a.sized || f.print)) { // resized: the photo's shape; a print that only moved: its own
+    else if (!f.shape && !a.free && (a.sized || f.print)) { // resized: the photo's shape; a print that only moved: its own
       const ratio = a.sized ? frameRatio(state.photos[i], f) : f.w / f.h;
       const w = Math.min(n.w, n.h * ratio), h = w / ratio;
       n.x += (n.w - w) / 2; n.y += (n.h - h) / 2; n.w = w; n.h = h;
@@ -2155,7 +2283,7 @@ function insidePolygon(f, aspect) {
 // the part of a frame you can actually see, which is what gets outlined and dragged
 function visibleRect(p, f) {
   if (f.print) return paperFor(p, f);
-  if (fitOf(p) === 'fit' && state.spare !== 'blur' && !f.shape) return photoBox(p, f);
+  if (fitOf(p) === 'fit' && state.spare !== 'blur' && !f.shape && !f.free) return photoBox(p, f);
   return f;
 }
 
@@ -2252,7 +2380,7 @@ function drawFrame(ctx, p, f, img, short) {
     ctx.save();
     ctx.beginPath(); ctx.rect(box.x, box.y, box.w, box.h); ctx.clip();
   } else {
-    const hugging = fitOf(p) === 'fit' && state.spare !== 'blur' && !f.shape;
+    const hugging = fitOf(p) === 'fit' && state.spare !== 'blur' && !f.shape && !f.free;
     framePath(ctx, hugging ? box : f, radius);
     ctx.clip();
     if (fitOf(p) === 'fit' && state.spare === 'blur') drawBlurBackdrop(ctx, p, f);
@@ -2341,7 +2469,7 @@ function drawBackground(ctx, W, H, original) {
   const b = state.backdrop;
   if (b) drawBackdrop(ctx, W, H, original || (longEdge(ctx.canvas) <= longEdge(b.thumb) ? b.thumb : b.preview));
 }
-function renderCollage(ctx, W, H, layout, source, reuse) {
+function renderCollage(ctx, W, H, layout, source, reuse, withText) {
   ctx.clearRect(0, 0, W, H);
   ctx.imageSmoothingEnabled = true;
   ctx.imageSmoothingQuality = 'high';
@@ -2352,6 +2480,7 @@ function renderCollage(ctx, W, H, layout, source, reuse) {
     if (f.w > 0.5 && f.h > 0.5) drawFrame(layer.target, state.photos[i], f, source(state.photos[i]), Math.min(W, H));
   });
   layer.finish();
+  if (withText) drawTexts(ctx, W, H);
   return list;
 }
 
@@ -2380,7 +2509,7 @@ function paintStage() {
   canvas.classList.toggle('checker', state.transparent);
   const ctx = canvas.getContext('2d');
   ctx.setTransform(pw / w, 0, 0, ph / h, 0, 0);
-  frames = renderCollage(ctx, w, h, layout, p => p.preview, true);
+  frames = renderCollage(ctx, w, h, layout, p => p.preview, true, true);
 
   const outline = (i, color, dash) => {
     const f = frames[i];
@@ -2412,6 +2541,7 @@ function paintStage() {
     ctx.setLineDash([10, 7]); ctx.lineWidth = 3; ctx.strokeStyle = mark; ctx.strokeRect(2.5, 2.5, w - 5, h - 5);
     ctx.restore();
   }
+  drawTextSelection(ctx, w, h, mark);
   placeSelection();
 }
 
@@ -2429,24 +2559,50 @@ function resizeRatio(i, r) {
   const f = frames[i];
   return f.shape ? r.w / r.h : frameRatio(state.photos[i], f);
 }
+// the box around every selected photo, so a few can be moved together
+function groupRect() {
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  state.photos.forEach((p, i) => {
+    if (!picked.has(p.id)) return;
+    const r = selectionRect(i);
+    if (!r) return;
+    for (const [sx, sy] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) {
+      const [dx, dy] = rotate(sx * r.w / 2, sy * r.h / 2, r.rot);
+      x0 = Math.min(x0, r.cx + dx); x1 = Math.max(x1, r.cx + dx); y0 = Math.min(y0, r.cy + dy); y1 = Math.max(y1, r.cy + dy);
+    }
+  });
+  return x0 === Infinity ? null : { cx: (x0 + x1) / 2, cy: (y0 + y1) / 2, w: x1 - x0, h: y1 - y0, rot: 0 };
+}
+// of the picked photos, the one nearest the top left carries the move and remove buttons
+function leadRect() {
+  let best = null;
+  state.photos.forEach((p, i) => {
+    if (!picked.has(p.id)) return;
+    const r = selectionRect(i);
+    if (r && (!best || r.cy - r.h / 2 + (r.cx - r.w / 2) * 0.01 < best.cy - best.h / 2 + (best.cx - best.w / 2) * 0.01)) best = r;
+  });
+  return best;
+}
 function placeSelection() {
-  const el = $('sel'), canvas = $('canvas'), r = picked.size > 1 ? null : selectionRect(state.selected);
+  const el = $('sel'), canvas = $('canvas'), many = picked.size > 1, r = many ? leadRect() : selectionRect(state.selected);
+  el.classList.toggle('group', many);
   el.hidden = !r || !!(drag && drag.lifted);
   if (!r) return;
   Object.assign(el.style, {
     left: canvas.offsetLeft + r.cx - r.w / 2 + 'px', top: canvas.offsetTop + r.cy - r.h / 2 + 'px',
     width: r.w + 'px', height: r.h + 'px', transform: 'rotate(' + r.rot + 'rad)'
   });
-  el.classList.add('corners'); // proportional resizing only needs the corners
+  el.classList.toggle('corners', !(shiftDown || stretchMode)); // corners keep the proportions; Shift or Stretch freely adds every edge
   // on tiny frames the buttons move above so they don't bury the photo
   el.classList.toggle('tiny', r.w < 124 || r.h < 56);
   el.classList.toggle('attop', r.cy - r.h / 2 < 24);
-  placeSpin(el, r);
+  if (!many) placeSpin(el, r);
 }
-function setFrame(i, r, sized) {
+function setFrame(i, r, sized, free) {
   const id = currentLayout().id, edits = state.adjust[id] = state.adjust[id] || {};
   edits[i] = {
     sized: sized || !!(edits[i] && edits[i].sized),
+    free: sized ? !!free : !!(edits[i] && edits[i].free),
     x: (r.cx - r.w / 2) / view.w, y: (r.cy - r.h / 2) / view.h, w: r.w / view.w, h: r.h / view.h, rot: r.rot, z: ++state.top
   };
 }
@@ -2455,6 +2611,7 @@ function setTilt(i, rot) {
   const f = frames[i], id = currentLayout().id, edits = state.adjust[id] = state.adjust[id] || {};
   edits[i] = {
     sized: !!(edits[i] && edits[i].sized),
+    free: !!(edits[i] && edits[i].free),
     x: f.x / view.w, y: f.y / view.h, w: f.w / view.w, h: f.h / view.h, rot, z: ++state.top
   };
 }
@@ -2542,19 +2699,36 @@ function bindSelection() {
     handle.addEventListener('pointerdown', e => {
       e.preventDefault();
       const [x, y] = local(e);
-      const rect = selectionRect(state.selected);
-      start = { x, y, i: state.selected, rect, ratio: resizeRatio(state.selected, rect) };
+      if (picked.size > 1) { // several photos picked: the grip moves them all together
+        const items = state.photos.map((p, i) => i).filter(i => picked.has(state.photos[i].id))
+          .map(i => ({ i, rect: selectionRect(i) })).filter(it => it.rect);
+        start = { x, y, group: items, box: groupRect() };
+      } else {
+        const rect = selectionRect(state.selected);
+        start = { x, y, i: state.selected, rect, ratio: resizeRatio(state.selected, rect) };
+      }
       handle.setPointerCapture(e.pointerId);
     });
     handle.addEventListener('pointermove', e => {
       if (!start) return;
-      const [x, y] = local(e), dx = x - start.x, dy = y - start.y;
+      const [x, y] = local(e);
+      let dx = x - start.x, dy = y - start.y;
       if (!start.moved && Math.hypot(dx, dy) < 2) return;
       start.moved = true;
       const h = handle.dataset.h;
-      setFrame(start.i, h
-        ? resizedRect(start.rect, h.includes('w') ? -1 : h.includes('e') ? 1 : 0, h.includes('n') ? -1 : h.includes('s') ? 1 : 0, dx, dy, start.ratio)
-        : movedRect(start.rect, dx, dy), !!h);
+      // holding Shift while moving keeps the move straight: sideways or up and down
+      if (!h && e.shiftKey) { if (Math.abs(dx) >= Math.abs(dy)) dy = 0; else dx = 0; }
+      if (start.group) {
+        const b = start.box;
+        const gx = limit(dx, -(b.cx - b.w / 2), view.w - (b.cx + b.w / 2)), gy = limit(dy, -(b.cy - b.h / 2), view.h - (b.cy + b.h / 2));
+        start.group.forEach(it => setFrame(it.i, { ...it.rect, cx: it.rect.cx + gx, cy: it.rect.cy + gy }, false));
+      } else {
+        const free = !!h && (e.shiftKey || stretchMode);
+        const sx = h ? (h.includes('w') ? -1 : h.includes('e') ? 1 : 0) : 0, sy = h ? (h.includes('n') ? -1 : h.includes('s') ? 1 : 0) : 0;
+        setFrame(start.i, h
+          ? (free ? resizedRectFree(start.rect, sx, sy, dx, dy) : resizedRect(start.rect, sx, sy, dx, dy, start.ratio))
+          : movedRect(start.rect, dx, dy), !!h, free);
+      }
       drawStage();
     });
     const end = () => { if (start && start.moved) framesEdited(); start = null; };
@@ -2563,8 +2737,8 @@ function bindSelection() {
   });
   el.querySelector('.turn').onclick = rotateSelected;
   bindSpin(el);
-  el.querySelector('.del').onclick = () => removePhoto(state.selected);
-  $('stage').addEventListener('pointerdown', e => { if (e.target === $('stage') && (state.selected >= 0 || bgSelected)) select(-1); });
+  el.querySelector('.del').onclick = () => (picked.size > 1 ? removeSelected() : removePhoto(state.selected));
+  $('stage').addEventListener('pointerdown', e => { if (e.target === $('stage') && (state.selected >= 0 || bgSelected || selText !== null)) select(-1); });
 }
 
 /* --- Layout list --- */
@@ -2598,8 +2772,6 @@ function renderLayoutList() {
   const host = $('layoutList');
   const job = ++thumbJob;
   const usable = visibleLayouts(), queue = [];
-  $('keyHint').hidden = usable.length < 2;
-  $('layoutCount').textContent = usable.length ? usable.length + ' for ' + state.photos.length + (state.photos.length === 1 ? ' photo' : ' photos') : '';
   const cropNote = state.fit === 'fit' && state.layouts.some(l => l.crops);
   const listed = usable.map(l => [l.group, l.id, l.name].join(':')).join('|') + cropNote;
   // same layouts as are already showing: keep them on screen and only change the pictures
@@ -2611,16 +2783,15 @@ function renderLayoutList() {
   const scrolledTo = host.scrollLeft;
   host.textContent = '';
   if (!usable.length) {
-    host.innerHTML = '<p class="hint">Layouts appear here once you add photos.</p>';
+    host.innerHTML = '';
     return;
   }
   for (const [group, title, blurb] of GROUPS) {
     const items = usable.filter(l => l.group === group);
     if (!items.length) continue;
     const section = document.createElement('section');
-    section.innerHTML = '<h3></h3>' + (blurb ? '<p class="hint"></p>' : '') + '<div class="thumbs"></div>';
+    section.innerHTML = '<h3></h3><div class="thumbs"></div>';
     section.querySelector('h3').textContent = title;
-    if (blurb) section.querySelector('p').textContent = blurb;
     for (const layout of items) {
       const b = document.createElement('button');
       b.type = 'button';
@@ -2636,12 +2807,6 @@ function renderLayoutList() {
       queue.push([c, layout]);
     }
     host.appendChild(section);
-  }
-  if (cropNote) {
-    const p = document.createElement('p');
-    p.className = 'hint';
-    p.textContent = 'Shapes and overlapping layouts are hidden because they would cover or crop photos.';
-    host.appendChild(p);
   }
   host.scrollLeft = scrolledTo;
   // paint thumbnails a few at a time so large sets stay responsive
@@ -2730,43 +2895,60 @@ function paintThumb(canvas, layout) {
 // carrying on past section headings
 let columnGoal = null; // keeps up and down in one column past a row holding a single collage
 function browseLayouts(key) {
-  const thumbs = [...$('layoutList').querySelectorAll('.thumb')];
-  if (!thumbs.length) return;
-  const wrap = (i, n) => (i + n) % n;
-  const at = Math.max(0, thumbs.findIndex(b => b.dataset.id === state.layoutId));
-  const step = key === 'ArrowRight' || key === 'ArrowDown' ? 1 : -1;
-  let next = thumbs[wrap(at + step, thumbs.length)], column = null;
-  // the list is hidden in some views: up and down then just step along it
-  if ((key === 'ArrowUp' || key === 'ArrowDown') && thumbs[at].offsetParent) {
-    const rows = [];
-    let last = null;
-    for (const b of thumbs) {
-      if (!last || last.parentNode !== b.parentNode || last.offsetTop !== b.offsetTop) rows.push([]);
-      rows[rows.length - 1].push(b);
-      last = b;
-    }
-    const r = rows.findIndex(row => row.includes(thumbs[at]));
-    column = columnGoal && columnGoal.id === state.layoutId ? columnGoal.column : rows[r].indexOf(thumbs[at]);
-    const row = rows[wrap(r + step, rows.length)];
-    next = row[Math.min(column, row.length - 1)];
+  const host = $('layoutList');
+  const all = [...host.querySelectorAll('.thumb')];
+  if (!all.length) return;
+  const shown = all.filter(b => b.offsetParent);
+  const thumbs = shown.length ? shown : all;
+  const cur = thumbs.find(b => b.dataset.id === state.layoutId) || thumbs[0];
+  const box = new Map(thumbs.map(b => [b, b.getBoundingClientRect()]));
+  const mid = b => box.get(b).left + box.get(b).width / 2 + host.scrollLeft;
+  // group the collages into the rows you actually see on screen
+  const rows = [];
+  [...thumbs].sort((a, b) => box.get(a).top - box.get(b).top || box.get(a).left - box.get(b).left).forEach(b => {
+    const top = box.get(b).top, row = rows[rows.length - 1];
+    if (row && Math.abs(top - row.top) < 8) row.items.push(b); else rows.push({ top, items: [b] });
+  });
+  rows.forEach(r => r.items.sort((a, b) => box.get(a).left - box.get(b).left));
+  const r = rows.findIndex(row => row.items.includes(cur)), c = rows[r].items.indexOf(cur);
+  let next;
+  if (key === 'ArrowLeft' || key === 'ArrowRight') {
+    // along the row, then on to the start of the next row (or the end of the one before)
+    let rr = r, cc = c + (key === 'ArrowRight' ? 1 : -1);
+    if (cc >= rows[rr].items.length) { rr = (rr + 1) % rows.length; cc = 0; }
+    else if (cc < 0) { rr = (rr + rows.length - 1) % rows.length; cc = rows[rr].items.length - 1; }
+    next = rows[rr].items[cc];
+    columnGoal = null;
+  } else {
+    const goal = columnGoal && columnGoal.id === cur.dataset.id ? columnGoal.x : mid(cur);
+    const row = rows[(r + (key === 'ArrowDown' ? 1 : rows.length - 1)) % rows.length].items;
+    next = row.reduce((best, b) => (Math.abs(mid(b) - goal) < Math.abs(mid(best) - goal) ? b : best));
+    columnGoal = { id: next.dataset.id, x: goal };
   }
-  const id = next.dataset.id;
-  columnGoal = column === null ? null : { id, column };
-  selectLayout(id);
+  selectLayout(next.dataset.id);
   next.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   $('status2').textContent = next.title + ', ' + (thumbs.indexOf(next) + 1) + ' of ' + thumbs.length;
 }
 function bindLayoutKeys() {
+  // runs before everything else, so the arrows work whatever was clicked last
   window.addEventListener('keydown', e => {
     if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) return;
-    if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
-    // a selected photo or background keeps the arrows for positioning; form controls keep their own
-    if (picked.size || state.selected >= 0 || bgSelected || importing || drag || bgDrag) return;
-    if (e.target.matches('input, select, textarea') || !$('exportPanel').hidden || document.querySelector('dialog[open]')) return;
-    if (!state.photos.length) return;
+    if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+    if (!state.photos.length || importing || drag || bgDrag || textDrag) return;
+    const t = e.target && e.target.matches ? e.target : null;
+    if (t && t.matches('textarea, select, input[type=text], input[type=number], input:not([type])')) return;
+    if ($('result').open || document.querySelector('dialog[open]') || !$('exportPanel').hidden) return;
+    const list = $('layoutList');
+    // over the layouts panel (or focused in it) the arrows always browse the layouts
+    const overList = !!(t && t.closest('#layoutList, .layouts')) || !!(list.parentElement && list.parentElement.matches(':hover'));
+    if (!overList) {
+      if (picked.size || state.selected >= 0 || bgSelected || selText !== null) return; // arrows position the selection
+      if (t && t.matches('input')) return;
+    }
     e.preventDefault();
+    e.stopPropagation();
     browseLayouts(e.key);
-  });
+  }, true);
 }
 function selectLayout(id) {
   state.layoutId = id;
@@ -2836,9 +3018,10 @@ function renderPanel() {
   $('resetAll').hidden = !Object.keys(edits).length;
   $('resetFrame').disabled = !edits[state.selected];
   $('photoPanel').hidden = !p;
-  $('photoHint').hidden = !!p || many || !state.photos.length;
   $('multiPanel').hidden = !many;
   $('multiCount').textContent = picked.size + ' photos selected';
+  $('stretchBtn').setAttribute('aria-pressed', stretchMode);
+  syncTextPanel();
   $('delMany').hidden = !many;
   $('delMany').textContent = '× Delete ' + picked.size + ' photos';
   syncMobile();
@@ -2851,7 +3034,6 @@ function renderPanel() {
   $('zoom').value = p.zoom;
   const whole = fitOf(p) === 'fit';
   $('zoom').disabled = whole;
-  $('zoomHint').textContent = whole ? 'The whole photo is showing.' : 'Drag the photo to choose which part shows.';
   $('earlier').disabled = state.selected === 0;
   $('later').disabled = state.selected === state.photos.length - 1;
 }
@@ -2871,6 +3053,7 @@ function toggleSelect(i) {
   const p = state.photos[i];
   if (!p) return;
   bgSelected = false;
+  selText = null;
   if (picked.delete(p.id)) {
     const last = [...picked].pop();
     state.selected = state.photos.findIndex(q => q.id === last);
@@ -2879,6 +3062,7 @@ function toggleSelect(i) {
 }
 function select(i) {
   bgSelected = false;
+  selText = null;
   state.selected = i;
   picked.clear();
   if (state.photos[i]) picked.add(state.photos[i].id);
@@ -2932,7 +3116,6 @@ function selectBackdrop() {
   bgSelected = true;
   if (isMobile() && !$('mdock').classList.contains('collapsed')) showTab('bg');
   drawStage();
-  toast(isMobile() ? 'Drag to move the background. Tap a photo when done.' : 'Drag to move the background. Click a photo when done.');
 }
 // can the background be seen (and so be grabbed) at this point?
 function showsBackground(x, y, over) {
@@ -2979,9 +3162,9 @@ function snapshot() {
   const settings = Object.fromEntries(SETTINGS.map(k => [k, state[k]]));
   const photos = state.photos.map(p => ({ ref: p, props: Object.fromEntries(PER_PHOTO.map(k => [k, p[k]])) }));
   const adjust = JSON.stringify(state.adjust);
-  const key = JSON.stringify([{ ...settings, top: 0, backdrop: state.backdrop && state.backdrop.id }, photos.map(e => [e.ref.id, e.props]), adjust]);
+  const key = JSON.stringify([{ ...settings, top: 0, backdrop: state.backdrop && state.backdrop.id }, photos.map(e => [e.ref.id, e.props]), adjust, state.texts]);
   // the built layouts are kept too, so undo brings back exactly the same arrangement
-  return { key, settings, photos, adjust, layouts: state.layouts, layoutKey, setKey };
+  return { key, settings, photos, adjust, texts: JSON.stringify(state.texts), layouts: state.layouts, layoutKey, setKey };
 }
 // record a step if anything has changed since the last one
 function commit() {
@@ -3008,6 +3191,8 @@ function restore(step) {
   layoutKey = step.layoutKey;
   setKey = step.setKey;
   state.adjust = JSON.parse(step.adjust);
+  state.texts = JSON.parse(step.texts);
+  if (selText !== null && !textOf(selText)) selText = null;
   state.selected = state.photos.findIndex(p => picked.has(p.id));
   syncControls();
   renderLayoutList();
@@ -3059,12 +3244,13 @@ function bindHistory() {
     }
     if (cmd || importing || drag || bgDrag) return;
     if (!e.repeat && !['Shift', 'Control', 'Meta', 'Alt'].includes(e.key)) commit();
-    if (key === 'r' && !e.altKey && picked.size && !e.target.matches('select') && !$('mhelp').open) {
+    if (key === 'r' && !e.altKey && picked.size && !e.target.matches('select')) {
       e.preventDefault();
       if (!e.repeat) rotateSelected(); // one turn per press
     }
     else if ((e.key === 'Delete' || e.key === 'Backspace') && picked.size) { e.preventDefault(); removeSelected(); }
-    else if (e.key === 'Escape' && (picked.size || bgSelected)) select(-1);
+    else if ((e.key === 'Delete' || e.key === 'Backspace') && selText !== null) { e.preventDefault(); removeText(selText); }
+    else if (e.key === 'Escape' && (picked.size || bgSelected || selText !== null)) select(-1);
   }, true);
   $('undoBtn').onclick = undo;
   $('redoBtn').onclick = redo;
@@ -3244,8 +3430,6 @@ function syncBackdrop() {
   const c = $('backdropThumb').getContext('2d'), side = Math.min(b.thumb.width, b.thumb.height);
   c.drawImage(b.thumb, (b.thumb.width - side) / 2, (b.thumb.height - side) / 2, side, side, 0, 0, 112, 112);
   $('backdropThumb').title = b.name;
-  $('backdropHint').textContent = 'Click it on the collage, then drag to move it. It shows through the gaps, the border and around shapes.' +
-    (state.margin < 2 ? ' To see more of it, slide Outer border to the left.' : '');
 }
 // alsoChange is applied in the same undo step
 function removeBackdrop(alsoChange) {
@@ -3350,6 +3534,8 @@ function bindCanvas() {
       fingers.set(e.pointerId, [e.clientX, e.clientY]);
       if (fingers.size > 1) { // a second finger turns the gesture into a zoom
         const p = state.photos[state.selected];
+        const st = selectedText();
+        if (st) { textDrag = null; if (!pinch) { pinch = { t: st, from: Math.max(20, spread()), size: st.size }; canvas.setPointerCapture(e.pointerId); } return; }
         if (bgSelected) {
           if (bgDrag) { state.bgX = bgDrag.bgX; state.bgY = bgDrag.bgY; bgDrag = null; }
           if (!pinch) { pinch = { bg: true, from: Math.max(20, spread()), zoom: state.bgZoom }; canvas.setPointerCapture(e.pointerId); }
@@ -3361,7 +3547,17 @@ function bindCanvas() {
         return;
       }
     }
-    const [x, y] = local(e), i = hit(x, y);
+    const [x, y] = local(e);
+    // text sits on top of everything: its handles first, then the text itself
+    const handleHit = textHandleAt(x, y), textHit = handleHit ? selectedText() : textAt(x, y);
+    if (textHit) {
+      if (selText !== textHit.id) selectText(textHit.id);
+      const b = textBounds(textHit, view.w, view.h);
+      textDrag = { mode: handleHit || 'move', id: textHit.id, x, y, tx: textHit.x, ty: textHit.y, size: textHit.size, dist: Math.hypot(x - b.cx, y - b.cy) || 1 };
+      canvas.setPointerCapture(e.pointerId);
+      return;
+    }
+    const i = hit(x, y);
     if (finishSwap(i)) return;
     if (e.ctrlKey || e.metaKey) { if (i >= 0) toggleSelect(i); return; }
     const onBg = !!state.backdrop && showsBackground(x, y, i);
@@ -3381,7 +3577,8 @@ function bindCanvas() {
   canvas.addEventListener('pointermove', e => {
     if (fingers.has(e.pointerId)) fingers.set(e.pointerId, [e.clientX, e.clientY]);
     if (pinch) {
-      if (fingers.size > 1 && pinch.bg) zoomBackdrop(pinch.zoom * spread() / pinch.from);
+      if (fingers.size > 1 && pinch.t) { pinch.t.size = limit(pinch.size * spread() / pinch.from, 2, 60); syncTextPanel(); drawStage(); }
+      else if (fingers.size > 1 && pinch.bg) zoomBackdrop(pinch.zoom * spread() / pinch.from);
       else if (fingers.size > 1) {
         pinch.p.zoom = Math.max(1, Math.min(4, pinch.zoom * spread() / pinch.from));
         $('zoom').value = pinch.p.zoom;
@@ -3390,16 +3587,38 @@ function bindCanvas() {
       return;
     }
     const [x, y] = local(e);
+    if (textDrag) {
+      const d = textDrag, t = textOf(d.id);
+      if (!t) return;
+      if (d.mode === 'move') {
+        let mx = x - d.x, my = y - d.y;
+        if (e.shiftKey) { if (Math.abs(mx) >= Math.abs(my)) my = 0; else mx = 0; } // straight, like in Photoshop
+        t.x = limit(d.tx + mx / view.w, 0, 1);
+        t.y = limit(d.ty + my / view.h, 0, 1);
+      } else {
+        const cx = t.x * view.w, cy = t.y * view.h;
+        if (d.mode === 'resize') t.size = limit(d.size * Math.hypot(x - cx, y - cy) / d.dist, 2, 60);
+        else {
+          let a = Math.atan2(y - cy, x - cx) * 180 / Math.PI + 90;
+          if (e.shiftKey) a = Math.round(a / 15) * 15;
+          t.rot = ((a + 540) % 360) - 180;
+        }
+      }
+      syncTextPanel();
+      drawStage();
+      return;
+    }
     if (bgDrag) {
       const dx = x - bgDrag.x, dy = y - bgDrag.y;
       if (!bgDrag.moved && Math.hypot(dx, dy) < 4) return;
       bgDrag.moved = true;
       canvas.style.cursor = 'grabbing';
-      moveBackdrop(bgDrag.bgX, bgDrag.bgY, dx, dy);
+      moveBackdrop(bgDrag.bgX, bgDrag.bgY, e.shiftKey && Math.abs(dy) > Math.abs(dx) ? 0 : dx, e.shiftKey && Math.abs(dx) >= Math.abs(dy) ? 0 : dy);
       return;
     }
     if (!drag) {
-      const over = hit(x, y);
+      const over = hit(x, y), th = textHandleAt(x, y);
+      if (th || textAt(x, y)) { canvas.style.cursor = th === 'resize' ? 'nwse-resize' : th === 'rotate' ? 'grab' : 'move'; return; }
       canvas.style.cursor = bgSelected || (state.backdrop && showsBackground(x, y, over)) ? 'move' : over >= 0 ? 'grab' : 'default';
       return;
     }
@@ -3426,7 +3645,8 @@ function bindCanvas() {
     } else {
       hideGhost();
       const c = Math.cos(-(f.rot || 0)), s = Math.sin(-(f.rot || 0));
-      const lx = dx * c - dy * s, ly = dx * s + dy * c;
+      const sdx = e.shiftKey && Math.abs(dy) > Math.abs(dx) ? 0 : dx, sdy = e.shiftKey && Math.abs(dx) >= Math.abs(dy) ? 0 : dy; // Shift: straight
+      const lx = sdx * c - sdy * s, ly = sdx * s + sdy * c;
       const clamp = v => Math.max(-1, Math.min(1, v));
       if (d.w - box.w > 0.5) p.panX = clamp(drag.panX + 2 * lx / (d.w - box.w));
       if (d.h - box.h > 0.5) p.panY = clamp(drag.panY + 2 * ly / (d.h - box.h));
@@ -3436,6 +3656,7 @@ function bindCanvas() {
   const end = e => {
     fingers.delete(e.pointerId);
     if (pinch && fingers.size < 2) { pinch = null; renderLayoutList(); }
+    if (textDrag) { textDrag = null; canvas.style.cursor = 'default'; return; }
     if (bgDrag) {
       const b = bgDrag;
       bgDrag = null;
@@ -3455,6 +3676,11 @@ function bindCanvas() {
   canvas.addEventListener('pointerup', end);
   canvas.addEventListener('pointercancel', end);
   canvas.addEventListener('wheel', e => {
+    const st = selectedText();
+    if (st) {
+      const [wx, wy] = local(e), over = textAt(wx, wy);
+      if (over && over.id === st.id) { e.preventDefault(); st.size = limit(st.size * Math.exp(-e.deltaY * 0.0015), 2, 60); syncTextPanel(); drawStage(); return; }
+    }
     if (bgSelected) {
       e.preventDefault();
       zoomBackdrop(state.bgZoom * Math.exp(-e.deltaY * 0.0015));
@@ -3473,6 +3699,14 @@ function bindCanvas() {
   canvas.addEventListener('keydown', e => {
     const n = state.photos.length;
     if (!n) return;
+    const st = selectedText();
+    if (st && e.key.startsWith('Arrow')) { // arrows nudge text; Shift nudges further
+      const step = e.shiftKey ? 0.02 : 0.004;
+      st.x = limit(st.x + ({ ArrowLeft: -step, ArrowRight: step }[e.key] || 0), 0, 1);
+      st.y = limit(st.y + ({ ArrowUp: -step, ArrowDown: step }[e.key] || 0), 0, 1);
+      syncTextPanel(); drawStage(); e.preventDefault();
+      return;
+    }
     if (bgSelected && e.key.startsWith('Arrow')) {
       const dx = { ArrowLeft: -12, ArrowRight: 12 }[e.key] || 0, dy = { ArrowUp: -12, ArrowDown: 12 }[e.key] || 0;
       moveBackdrop(state.bgX, state.bgY, dx, dy);
@@ -3485,7 +3719,7 @@ function bindCanvas() {
     else if (p && e.key.startsWith('Arrow') && (e.shiftKey || e.altKey)) {
       const dx = { ArrowLeft: -8, ArrowRight: 8 }[e.key] || 0, dy = { ArrowUp: -8, ArrowDown: 8 }[e.key] || 0;
       const r = selectionRect(state.selected);
-      setFrame(state.selected, e.altKey ? movedRect(r, dx, dy) : resizedRect(r, dx ? 1 : 0, dy ? 1 : 0, dx, dy, resizeRatio(state.selected, r)), !e.altKey);
+      setFrame(state.selected, e.altKey ? movedRect(r, dx, dy) : resizedRectFree(r, dx ? 1 : 0, dy ? 1 : 0, dx, dy), !e.altKey, !e.altKey);
       framesEdited(); e.preventDefault();
     }
     else if (p && e.key.startsWith('Arrow')) {
@@ -3508,13 +3742,14 @@ const inViewer = () => !!(window.claude && window.claude.use);
 
 // US Letter, turned to suit the collage; the collage is scaled to fit and centred, never cropped
 function letterPlan(dpi) {
-  const r = canvasRatio(currentLayout());
-  const [pw, ph] = r > 1 ? [11, 8.5] : [8.5, 11];
+  const r = canvasRatio(currentLayout()), page = chosen('page');
+  const land = page === 'landscape' ? true : page === 'portrait' ? false : r > 1; // Auto follows the collage
+  const [pw, ph] = land ? [11, 8.5] : [8.5, 11];
   const w = r > pw / ph ? pw : ph * r, h = r > pw / ph ? pw / r : ph;
   return {
     pw, ph, w, h, x: (pw - w) / 2, y: (ph - h) / 2,
     px: [Math.round(w * dpi), Math.round(h * dpi)],
-    full: Math.abs(r / (pw / ph) - 1) < 0.002, landscape: r > 1
+    full: Math.abs(r / (pw / ph) - 1) < 0.002, landscape: land
   };
 }
 const chosen = name => document.querySelector('input[name=' + name + ']:checked').value;
@@ -3563,7 +3798,7 @@ async function makePdf(jpeg, imgW, imgH, plan) {
   push('trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n' + xref + '\n%%EOF');
   return new Blob(parts, { type: 'application/pdf' });
 }
-async function buildExport(W, H, type) {
+async function buildExport(W, H, type, squeeze = 0) {
   const layout = currentLayout();
   const canvas = makeCanvas(W, H), ctx = canvas.getContext('2d');
   if (!ctx) throw new Error('That size is too large for this device. Pick a smaller one.');
@@ -3595,7 +3830,9 @@ async function buildExport(W, H, type) {
     if (img !== p.preview && img.close) img.close();
   }
   layer.finish();
-  const blob = await new Promise(ok => canvas.toBlob(ok, type, 0.94));
+  drawTexts(ctx, W, H);
+  if (type === 'image/png' && squeeze > 0) { status('Compressing'); await reduceColors(canvas, squeeze); }
+  const blob = await new Promise(ok => canvas.toBlob(ok, type, jpegQuality(squeeze)));
   if (!blob) throw new Error('That size is too large for this device. Pick a smaller one.');
   return blob;
 }
@@ -3607,13 +3844,14 @@ async function save() {
   btn.disabled = $('exportBtn').disabled = true;
   toggleExport(false);
   const format = chosen('format'), type = format === 'png' ? 'image/png' : 'image/jpeg';
-  const dpi = +chosen('dpi');
+  const dpi = +chosen('dpi'), squeeze = compressValue();
   try {
     await addChain;
     const [W, H] = exportSize(), plan = format === 'pdf' ? letterPlan(dpi) : null;
-    let blob = await buildExport(W, H, type);
+    await ensureFonts();
+    let blob = await buildExport(W, H, type, squeeze);
     if (plan) blob = await makePdf(blob, W, H, plan);
-    const filename = 'collage-' + state.photos.length + '-photos' + (plan ? '-letter-' + dpi + 'dpi' : '') + '.' + format;
+    const filename = 'collage-' + state.photos.length + '-photos' + (plan ? '-letter-' + dpi + 'dpi' : '') + (squeeze ? '-compressed' : '') + '.' + format;
     status('');
     await downloadsReady;
     if (downloadsCap) {
@@ -3664,6 +3902,8 @@ function updateExportLabel() {
   const format = chosen('format'), pdf = format === 'pdf';
   $('sizeField').hidden = pdf;
   $('dpiField').hidden = !pdf;
+  $('pageField').hidden = !pdf;
+  syncCompress(format);
   $('useLetter').hidden = true;
   $('saveBtn').textContent = 'Export ' + format.toUpperCase();
   if (!currentLayout()) { $('exportDims').textContent = ''; return; }
@@ -3671,11 +3911,10 @@ function updateExportLabel() {
   let text = w + ' × ' + h + ' px';
   if (pdf) {
     const plan = letterPlan(+chosen('dpi'));
-    text = 'US Letter page, ' + plan.pw + ' × ' + plan.ph + ' in. ' +
-      (plan.full ? 'The collage fills the page.' : 'The collage is centred with white margins.');
+    text = 'US Letter page, ' + plan.pw + ' × ' + plan.ph + ' in (' + (plan.landscape ? 'horizontal' : 'vertical') + '). ' +
+      '';
     $('useLetter').hidden = plan.full;
   }
-  if (state.transparent && format !== 'png') text += ' Transparent areas turn white; choose PNG to keep them.';
   $('exportDims').textContent = text;
 }
 
@@ -3779,7 +4018,7 @@ function init() {
   picker.onchange = () => { addFiles(Array.from(picker.files)); picker.value = ''; };
   $('clearBtn').onclick = () => {
     const btn = $('clearBtn');
-    if (btn.dataset.armed) { state.photos = []; state.selected = -1; state.backdrop = null; state.brightness = 100; resetBackdropPlace(); delete btn.dataset.armed; btn.textContent = clearLabel(); notify([]); photosChanged(); return; }
+    if (btn.dataset.armed) { state.photos = []; state.texts = []; selText = null; state.selected = -1; state.backdrop = null; state.brightness = 100; resetBackdropPlace(); delete btn.dataset.armed; btn.textContent = clearLabel(); notify([]); photosChanged(); return; }
     btn.dataset.armed = '1';
     btn.textContent = isMobile() ? 'Tap again' : 'Click again to clear';
     setTimeout(() => { delete btn.dataset.armed; btn.textContent = clearLabel(); }, 3000);
@@ -3811,6 +4050,9 @@ function init() {
   $('resetFrame').onclick = () => resetFrames(state.selected);
   $('resetAll').onclick = () => resetFrames();
   bindSelection();
+  bindText();
+  bindWorkspace();
+  bindExtras();
   $('dismiss').onclick = () => notify([]);
   $('closeResult').onclick = () => $('result').close();
 
@@ -3915,6 +4157,7 @@ const ICONS = {
   spacing: 'M4 4h6v16H4zM14 4h6v16h-6z',
   margin: 'M3 3h18v18H3zM8 8h8v8H8z',
   radius: 'M4 20V11a7 7 0 0 1 7-7h9',
+  stretch: 'M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4',
   none: 'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16M6.4 17.6 17.600 6.4'
 };
 
@@ -3984,6 +4227,7 @@ const ACTIONS = [
   ['zoomout', 'Zoom out', () => editPhoto(p => { p.zoom = Math.max(1, p.zoom / 1.15); })],
   ['earlier', 'Earlier', () => movePhoto(state.selected, state.selected - 1)],
   ['later', 'Later', () => movePhoto(state.selected, state.selected + 1)],
+  ['stretch', 'Stretch', () => setStretch(!stretchMode)],
   ['reset', 'Reset frame', () => resetFrames(state.selected)]
 ];
 
@@ -4004,7 +4248,7 @@ function syncMobile() {
     later: state.selected === state.photos.length - 1,
     reset: !edits[state.selected]
   } : {};
-  const on = p ? { swap: swapFrom !== null, fill: fitOf(p) === 'fill', inside: fitOf(p) === 'fit' } : {};
+  const on = p ? { swap: swapFrom !== null, fill: fitOf(p) === 'fill', inside: fitOf(p) === 'fit', stretch: stretchMode } : {};
   $('mactions').querySelectorAll('button').forEach(b => {
     const key = b.dataset.act;
     b.hidden = !p && key !== 'trash'; // several photos picked: only Delete applies
@@ -4012,7 +4256,6 @@ function syncMobile() {
     if (key in on) b.setAttribute('aria-pressed', on[key]);
   });
   $('mcaption').textContent = !p ? picked.size + ' photos selected'
-    : swapFrom !== null ? 'Now tap the photo to swap with'
     : p.note || p.name;
 }
 
@@ -4035,7 +4278,6 @@ function applyMode() {
   $('clearBtn').textContent = clearLabel();
   swapFrom = null;
   toggleExport(false);
-  if (!on && $('mhelp').open) $('mhelp').close();
   syncMobile();
   drawStage();
 }
@@ -4047,16 +4289,8 @@ function setupMobile() {
     button.innerHTML = icon(ICONS[key]) + '<span class="dt">' + button.textContent + '</span>';
     button.setAttribute('aria-label', label);
   }
-  const help = document.createElement('button');
-  help.type = 'button';
-  help.className = 'mi';
-  help.setAttribute('aria-label', 'Help');
-  help.innerHTML = icon(ICONS.help);
-  help.onclick = () => $('mhelp').showModal();
-  header.insertBefore(help, $('shuffleBtn'));
-  $('mhelpClose').onclick = () => $('mhelp').close();
 
-  for (const [key, label] of [['ratio', 'Ratio'], ['layout', 'Layout'], ['border', 'Border'], ['bg', 'Bg'], ['photos', 'Photos'], ['done', '']]) {
+  for (const [key, label] of [['ratio', 'Ratio'], ['layout', 'Layout'], ['border', 'Border'], ['bg', 'Bg'], ['photos', 'Photos'], ['text', 'Text'], ['done', '']]) {
     const b = document.createElement('button');
     b.type = 'button';
     if (key === 'done') {
@@ -4130,6 +4364,8 @@ function setupMobile() {
   move($('spare').closest('label'), spareBox);
   moves.push([null, null, panel('bg'), spareBox]);
   move(document.querySelector('.trayrow'), panel('photos'));
+  move($('textBlock'), panel('text'));
+  move($('wsBlock'), panel('bg'));
 
   $('mclose').innerHTML = icon(ICONS.close);
   $('mclose').onclick = () => { swapFrom = null; select(-1); };
@@ -4161,9 +4397,310 @@ function setupMobile() {
 // A copy made with "Save Page As" already holds the controls built at startup:
 // clear them first, so they are never shown twice
 function clearSavedControls() {
-  for (const el of document.querySelectorAll('#sizes, #mtabs, .mside, #mactions')) el.textContent = '';
+  for (const el of document.querySelectorAll('#sizes, #mtabs, .mside, #mactions, #textFont, #textSwatches')) el.textContent = '';
   document.querySelectorAll('header button.mi[aria-label=Help], .mspare, .mrange > svg.mi, .mrange > output.mi').forEach(el => el.remove());
   document.querySelectorAll('slide-area').forEach(area => area.replaceWith(...area.childNodes));
+}
+
+/* ---------- Added features: workspace colour, text, free stretch, export extras ---------- */
+const limit = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+
+/* --- Workspace colour: the app around the collage, never the collage itself --- */
+const hexRgb = h => { const m = /^#?([0-9a-f]{6})$/i.exec(h || ''); const n = parseInt(m ? m[1] : 'ffffff', 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
+const rgbHex = c => '#' + c.map(v => Math.round(limit(v, 0, 255)).toString(16).padStart(2, '0')).join('');
+const mixRgb = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+let workspace = '#ffffff';
+function applyWorkspace(color, remember) {
+  workspace = String(color).toLowerCase();
+  const rgb = hexRgb(workspace), dark = (0.299 * rgb[0] + 0.587 * rgb[1] + 0.114 * rgb[2]) / 255 < 0.5;
+  const WHITE = [255, 255, 255], ink = dark ? [244, 244, 244] : [23, 23, 23];
+  const root = document.documentElement, set = (k, v) => root.style.setProperty(k, v);
+  set('--stage', rgbHex(rgb)); set('--paper', rgbHex(rgb));
+  set('--ink', rgbHex(ink)); set('--on-ink', dark ? '#111111' : '#ffffff');
+  set('--soft', rgbHex(mixRgb(ink, rgb, dark ? 0.3 : 0.33)));
+  set('--line', rgbHex(mixRgb(rgb, ink, 0.14)));
+  set('--ctl', rgbHex(mixRgb(rgb, WHITE, dark ? 0.1 : 0.65)));
+  set('--ctl-line', rgbHex(mixRgb(rgb, ink, 0.3)));
+  set('--seg', rgbHex(mixRgb(rgb, ink, dark ? 0.16 : 0.08)));
+  set('--pop', rgbHex(mixRgb(rgb, WHITE, dark ? 0.06 : 0.75)));
+  set('--thumb', rgbHex(mixRgb(rgb, WHITE, dark ? 0.06 : 0.7)));
+  set('--ring', dark ? 'rgba(255,255,255,.18)' : 'rgba(0,0,0,.12)');
+  root.style.colorScheme = dark ? 'dark' : 'light';
+  document.querySelectorAll('.wsw').forEach(b => b.setAttribute('aria-pressed', b.dataset.ws === workspace));
+  $('wsColor').value = workspace;
+  if (remember) { try { localStorage.setItem('collage-workspace', workspace); } catch (e) { /* storage may be blocked */ } }
+}
+function bindWorkspace() {
+  document.querySelectorAll('.wsw').forEach(b => { b.onclick = () => applyWorkspace(b.dataset.ws, true); });
+  $('wsColor').oninput = e => applyWorkspace(e.target.value, true);
+  let saved = null;
+  try { saved = localStorage.getItem('collage-workspace'); } catch (e) { /* storage may be blocked */ }
+  applyWorkspace(saved && /^#[0-9a-f]{6}$/i.test(saved) ? saved : '#ffffff', false);
+}
+
+/* --- Text --- */
+const FONTS = [
+  { id: 'Anton', fam: '"Anton"', w: 400, fb: 'Impact, "Arial Narrow", sans-serif', g: 'Bold and display' },
+  { id: 'Bebas Neue', fam: '"Bebas Neue"', w: 400, fb: 'Impact, "Arial Narrow", sans-serif', g: 'Bold and display' },
+  { id: 'Archivo Black', fam: '"Archivo Black"', w: 400, fb: '"Arial Black", Arial, sans-serif', g: 'Bold and display' },
+  { id: 'Oswald Bold', fam: '"Oswald"', w: 700, fb: 'Impact, "Arial Narrow", sans-serif', g: 'Bold and display' },
+  { id: 'Montserrat Black', fam: '"Montserrat"', w: 900, fb: '"Helvetica Neue", Arial, sans-serif', g: 'Bold and display' },
+  { id: 'Poppins ExtraBold', fam: '"Poppins"', w: 800, fb: '"Helvetica Neue", Arial, sans-serif', g: 'Bold and display' },
+  { id: 'Alfa Slab One', fam: '"Alfa Slab One"', w: 400, fb: 'Georgia, serif', g: 'Bold and display' },
+  { id: 'Abril Fatface', fam: '"Abril Fatface"', w: 400, fb: 'Georgia, serif', g: 'Bold and display' },
+  { id: 'Playfair Black', fam: '"Playfair Display"', w: 900, fb: 'Georgia, serif', g: 'Bold and display' },
+  { id: 'Bungee', fam: '"Bungee"', w: 400, fb: 'Impact, sans-serif', g: 'Bold and display' },
+  { id: 'Righteous', fam: '"Righteous"', w: 400, fb: '"Trebuchet MS", sans-serif', g: 'Bold and display' },
+  { id: 'Russo One', fam: '"Russo One"', w: 400, fb: '"Arial Black", sans-serif', g: 'Bold and display' },
+  { id: 'Lilita One', fam: '"Lilita One"', w: 400, fb: '"Arial Black", sans-serif', g: 'Bold and display' },
+  { id: 'Bangers', fam: '"Bangers"', w: 400, fb: 'Impact, sans-serif', g: 'Bold and display' },
+  { id: 'Fredoka Bold', fam: '"Fredoka"', w: 700, fb: '"Trebuchet MS", sans-serif', g: 'Bold and display' },
+  { id: 'Permanent Marker', fam: '"Permanent Marker"', w: 400, fb: '"Marker Felt", cursive', g: 'Script and fun' },
+  { id: 'Lobster', fam: '"Lobster"', w: 400, fb: 'cursive', g: 'Script and fun' },
+  { id: 'Pacifico', fam: '"Pacifico"', w: 400, fb: 'cursive', g: 'Script and fun' },
+  { id: 'Dancing Script', fam: '"Dancing Script"', w: 700, fb: 'cursive', g: 'Script and fun' },
+  { id: 'Caveat', fam: '"Caveat"', w: 700, fb: 'cursive', g: 'Script and fun' },
+  { id: 'Arial Bold', fam: 'Arial', w: 700, fb: 'Helvetica, sans-serif', g: 'Classic' },
+  { id: 'Arial', fam: 'Arial', w: 400, fb: 'Helvetica, sans-serif', g: 'Classic' },
+  { id: 'Georgia Bold', fam: 'Georgia', w: 700, fb: 'serif', g: 'Classic' },
+  { id: 'Georgia', fam: 'Georgia', w: 400, fb: 'serif', g: 'Classic' },
+  { id: 'Times New Roman', fam: '"Times New Roman"', w: 400, fb: 'Times, serif', g: 'Classic' },
+  { id: 'Courier New Bold', fam: '"Courier New"', w: 700, fb: 'monospace', g: 'Classic' }
+];
+const TEXT_COLORS = ['#ffffff', '#111111', '#d3271a', '#f2b705', '#1e6bd6', '#12a150', '#ff4fa3'];
+let selText = null, nextTextId = 1, textDrag = null, lastFont = 'Anton', fontsAsked = false;
+const measureCtx = document.createElement('canvas').getContext('2d');
+const fontOf = t => FONTS.find(f => f.id === t.font) || FONTS[0];
+const fontCss = (t, px) => { const f = fontOf(t); return f.w + ' ' + px + 'px ' + f.fam + ', ' + f.fb; };
+const textOf = id => state.texts.find(t => t.id === id);
+const selectedText = () => (selText === null ? null : textOf(selText) || null);
+
+function loadFont(f, sample) {
+  if (!document.fonts || !document.fonts.load) return Promise.resolve();
+  return document.fonts.load(f.w + ' 32px ' + f.fam, sample || 'Aa').catch(() => {});
+}
+function preloadFonts() {
+  if (fontsAsked) return;
+  fontsAsked = true;
+  FONTS.forEach(f => loadFont(f, 'Aa'));
+}
+// export waits for the fonts in use, but never for long (offline, for example)
+function ensureFonts() {
+  return Promise.all(state.texts.map(t => Promise.race([loadFont(fontOf(t), t.text), pause(4000)])));
+}
+
+function textMetrics(t, W, H) {
+  const fs = Math.max(4, t.size / 100 * Math.min(W, H));
+  const lines = (t.caps ? t.text.toUpperCase() : t.text).split('\n');
+  measureCtx.font = fontCss(t, fs);
+  const lh = fs * 1.12;
+  const w = Math.max(fs * 0.6, ...lines.map(l => measureCtx.measureText(l).width));
+  return { fs, lines, lh, w, h: lines.length * lh };
+}
+function textBounds(t, W, H) {
+  const m = textMetrics(t, W, H), pad = m.fs * 0.18;
+  return { cx: t.x * W, cy: t.y * H, w: m.w + 2 * pad, h: m.h + 2 * pad, rot: t.rot * Math.PI / 180 };
+}
+const textLocal = (b, x, y) => rotate(x - b.cx, y - b.cy, -b.rot);
+function textAt(x, y) {
+  for (let k = state.texts.length - 1; k >= 0; k--) {
+    const t = state.texts[k], b = textBounds(t, view.w, view.h), [lx, ly] = textLocal(b, x, y);
+    if (Math.abs(lx) <= b.w / 2 && Math.abs(ly) <= b.h / 2) return t;
+  }
+  return null;
+}
+function textHandleAt(x, y) {
+  const t = selectedText();
+  if (!t) return null;
+  const b = textBounds(t, view.w, view.h), [lx, ly] = textLocal(b, x, y), R = isMobile() ? 18 : 11;
+  if (Math.hypot(lx - b.w / 2, ly - b.h / 2) <= R) return 'resize';
+  if (Math.hypot(lx, ly + b.h / 2 + 24) <= R) return 'rotate';
+  return null;
+}
+function drawText(ctx, t, W, H) {
+  if (!t.text) return;
+  const m = textMetrics(t, W, H), tr = ctx.getTransform ? ctx.getTransform() : null, k = tr ? Math.hypot(tr.a, tr.b) || 1 : 1;
+  ctx.save();
+  ctx.translate(t.x * W, t.y * H);
+  ctx.rotate(t.rot * Math.PI / 180);
+  ctx.font = fontCss(t, m.fs);
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.lineJoin = 'round';
+  ctx.miterLimit = 2;
+  const shadowOff = () => { ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.shadowOffsetX = 0; ctx.shadowOffsetY = 0; };
+  const top = -(m.lines.length - 1) * m.lh / 2;
+  m.lines.forEach((line, i) => {
+    const y = top + i * m.lh;
+    if (t.shadow) { ctx.shadowColor = 'rgba(0,0,0,.5)'; ctx.shadowBlur = m.fs * 0.1 * k; ctx.shadowOffsetY = m.fs * 0.04 * k; }
+    if (t.outline) {
+      ctx.lineWidth = m.fs * 0.12;
+      ctx.strokeStyle = t.outlineColor;
+      ctx.strokeText(line, 0, y);
+      shadowOff();
+    }
+    ctx.fillStyle = t.color;
+    ctx.fillText(line, 0, y);
+    shadowOff();
+  });
+  ctx.restore();
+}
+function drawTexts(ctx, W, H) { state.texts.forEach(t => drawText(ctx, t, W, H)); }
+function drawTextSelection(ctx, w, h, mark) {
+  const t = selectedText();
+  if (!t) return;
+  const b = textBounds(t, w, h), ry = -b.h / 2 - 24;
+  ctx.save();
+  ctx.translate(b.cx, b.cy);
+  ctx.rotate(b.rot);
+  ctx.setLineDash([6, 4]);
+  ctx.lineWidth = 3.5; ctx.strokeStyle = '#fff'; ctx.strokeRect(-b.w / 2, -b.h / 2, b.w, b.h);
+  ctx.lineWidth = 1.5; ctx.strokeStyle = mark; ctx.strokeRect(-b.w / 2, -b.h / 2, b.w, b.h);
+  ctx.setLineDash([]);
+  ctx.beginPath(); ctx.moveTo(0, -b.h / 2); ctx.lineTo(0, ry + 8); ctx.stroke();
+  ctx.beginPath(); ctx.arc(0, ry, 8, 0, Math.PI * 2); ctx.fillStyle = '#fff'; ctx.fill(); ctx.lineWidth = 2; ctx.stroke();
+  ctx.fillRect(b.w / 2 - 6, b.h / 2 - 6, 12, 12); ctx.strokeRect(b.w / 2 - 6, b.h / 2 - 6, 12, 12);
+  ctx.restore();
+}
+
+function selectText(id) {
+  bgSelected = false;
+  state.selected = -1;
+  picked.clear();
+  selText = id;
+  if (id !== null && isMobile() && mobileReady) showTab('text');
+  showSelection();
+  const t = selectedText();
+  if (t) loadFont(fontOf(t), t.text).then(() => drawStage());
+}
+function addText() {
+  commit();
+  preloadFonts();
+  const n = state.texts.length;
+  const t = { id: nextTextId++, text: 'Your text', font: lastFont, color: '#ffffff', size: 14, x: 0.5, y: Math.min(0.9, 0.5 + (n % 5) * 0.07), rot: 0, caps: false, outline: false, outlineColor: '#000000', shadow: true };
+  state.texts.push(t);
+  selectText(t.id);
+  commit();
+  if (!isMobile()) { const el = $('textInput'); el.focus(); el.select(); }
+}
+function removeText(id) {
+  if (!textOf(id)) return;
+  commit();
+  state.texts = state.texts.filter(t => t.id !== id);
+  if (selText === id) selText = null;
+  showSelection();
+  commit();
+  toast('Removed text', 'Undo', undo);
+}
+function editText(change) {
+  const t = selectedText();
+  if (!t) return;
+  change(t);
+  syncTextPanel();
+  drawStage();
+}
+function syncTextPanel() {
+  const t = selectedText();
+  $('textPanel').hidden = !t;
+  if (!t) return;
+  const put = (id, v) => { const el = $(id); if (document.activeElement !== el && el.value !== String(v)) el.value = v; };
+  put('textInput', t.text); put('textFont', t.font); put('textSize', t.size); put('textRot', t.rot);
+  put('textColor', t.color); put('textOutlineColor', t.outlineColor);
+  $('textSizeOut').textContent = String(Math.round(t.size * 10) / 10);
+  $('textRotOut').textContent = Math.round(t.rot) + '°';
+  [['textCaps', 'caps'], ['textOutline', 'outline'], ['textShadow', 'shadow']].forEach(([id, key]) => $(id).setAttribute('aria-pressed', !!t[key]));
+  document.querySelectorAll('.tsw').forEach(b => b.setAttribute('aria-pressed', b.dataset.color === t.color));
+}
+function bindText() {
+  const sel = $('textFont');
+  ['Bold and display', 'Script and fun', 'Classic'].forEach(g => {
+    const og = document.createElement('optgroup');
+    og.label = g;
+    FONTS.filter(f => f.g === g).forEach(f => {
+      const o = document.createElement('option');
+      o.value = f.id; o.textContent = f.id;
+      o.style.fontFamily = f.fam + ', ' + f.fb; o.style.fontWeight = f.w;
+      og.appendChild(o);
+    });
+    sel.appendChild(og);
+  });
+  TEXT_COLORS.forEach(c => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'tsw'; b.dataset.color = c; b.style.background = c;
+    b.setAttribute('aria-label', 'Text color ' + c);
+    b.onclick = () => editText(t => { t.color = c; });
+    $('textSwatches').appendChild(b);
+  });
+  $('addText').onclick = addText;
+  sel.onfocus = preloadFonts;
+  sel.onchange = e => editText(t => { t.font = e.target.value; lastFont = t.font; loadFont(fontOf(t), t.text).then(() => drawStage()); });
+  $('textInput').oninput = e => editText(t => { t.text = e.target.value; });
+  $('textColor').oninput = e => editText(t => { t.color = e.target.value; });
+  $('textSize').oninput = e => editText(t => { t.size = +e.target.value; });
+  $('textRot').oninput = e => editText(t => { t.rot = +e.target.value; });
+  $('textCaps').onclick = () => editText(t => { t.caps = !t.caps; });
+  $('textOutline').onclick = () => editText(t => { t.outline = !t.outline; });
+  $('textShadow').onclick = () => editText(t => { t.shadow = !t.shadow; });
+  $('textOutlineColor').oninput = e => editText(t => { t.outlineColor = e.target.value; t.outline = true; });
+  $('textDup').onclick = () => {
+    const t = selectedText();
+    if (!t) return;
+    commit();
+    const copy = { ...t, id: nextTextId++, x: limit(t.x + 0.04, 0, 1), y: limit(t.y + 0.04, 0, 1) };
+    state.texts.push(copy);
+    selectText(copy.id);
+    commit();
+  };
+  $('textDel').onclick = () => { if (selText !== null) removeText(selText); };
+  $('stretchBtn').onclick = () => setStretch(!stretchMode);
+}
+
+/* --- Stretching a frame out of proportion (Shift, or the Stretch freely switch) --- */
+let stretchMode = false, shiftDown = false;
+function setStretch(on) {
+  stretchMode = !!on;
+  $('stretchBtn').setAttribute('aria-pressed', stretchMode);
+  placeSelection();
+  syncMobile();
+}
+function resizedRectFree(start, sx, sy, dx, dy) {
+  const MIN = 24, { cx, cy, w: w0, h: h0, rot } = start;
+  const [lx, ly] = rotate(dx, dy, -rot);
+  // the opposite edge stays put, and an upright frame stops at the canvas edge
+  const room = (s, c, size, max) => (rot ? max : s > 0 ? max - (c - size / 2) : s < 0 ? c + size / 2 : size);
+  const w = sx ? limit(w0 + sx * lx, Math.min(MIN, w0), Math.max(w0, room(sx, cx, w0, view.w))) : w0;
+  const h = sy ? limit(h0 + sy * ly, Math.min(MIN, h0), Math.max(h0, room(sy, cy, h0, view.h))) : h0;
+  const [ox, oy] = rotate(sx * (w - w0) / 2, sy * (h - h0) / 2, rot);
+  return { cx: cx + ox, cy: cy + oy, w, h, rot };
+}
+
+/* --- Export extras: compression --- */
+const compressValue = () => (+$('compress').value || 0) / 100;
+const jpegQuality = c => +(1 - c * 0.85).toFixed(3); // none = 1, most = 0.15
+// PNG cannot trade quality for size, so compression there means fewer colour levels
+async function reduceColors(canvas, c) {
+  const levels = Math.round(256 - c * 224), step = 255 / (levels - 1), lut = new Uint8Array(256);
+  for (let v = 0; v < 256; v++) lut[v] = Math.round(Math.round(v / step) * step);
+  const ctx = canvas.getContext('2d'), W = canvas.width, H = canvas.height, band = Math.max(16, Math.floor(3e6 / W));
+  for (let y = 0, n = 0; y < H; y += band, n++) {
+    const img = ctx.getImageData(0, y, W, Math.min(band, H - y)), d = img.data;
+    for (let i = 0; i < d.length; i += 4) { d[i] = lut[d[i]]; d[i + 1] = lut[d[i + 1]]; d[i + 2] = lut[d[i + 2]]; }
+    ctx.putImageData(img, 0, y);
+    if (n % 6 === 5) await pause(0);
+  }
+}
+function syncCompress(format) {
+  const c = compressValue();
+  $('compressOut').textContent = c === 0 ? 'None' : Math.round(c * 100) + '%';
+}
+
+function bindExtras() {
+  $('compress').addEventListener('input', updateExportLabel);
+  const shift = (down, e) => { if (e.key === 'Shift' || e.type === 'blur') { const was = shiftDown; shiftDown = down; if (was !== down) placeSelection(); } };
+  window.addEventListener('keydown', e => shift(true, e), true);
+  window.addEventListener('keyup', e => shift(false, e), true);
+  window.addEventListener('blur', e => shift(false, e));
+  if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', () => drawStage());
 }
 
 clearSavedControls();
